@@ -20,6 +20,7 @@
   <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc94a"/><stop offset="1" stop-color="#f08c00"/></linearGradient>
   <linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fa3"/><stop offset="1" stop-color="#e5294f"/></linearGradient>
   <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#d81e3a"/></linearGradient>
+  <radialGradient id="gSoft" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe0a8"/></radialGradient>
   <linearGradient id="gGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7a0"/><stop offset="1" stop-color="#17a85a"/></linearGradient>
   <path id="ring" d="M256,256 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
 </defs>
@@ -157,13 +158,31 @@ Object.assign(ST,{
  'bara-almaimyn':t=>G('xcirc','red',[['Бара',96],['алмаймын',96,'#fff','#b3122e']]),
  'qatysa-almaimyn':t=>G('calx','red',[['Қатыса',96],['алмаймын',96,'#fff','#b3122e']]),
  'sattilik':t=>G('star','gold',[['Сәттілік!',108,'#fff',BLUE]]),
- 'haldarynyz-qalai':t=>`${bubble(30,60,452,300,'url(#gB)','left')}${T('Халдарыңыз',256,160,80,{maxW:400,sw:14})}${T('қалай?',256,260,100,{fill:GOLD,sw:16,maxW:400})}${sparkle(455,440,26)}`,
+ 'haldarynyz-qalai':t=>`${bubble(30,60,452,300,'url(#gB)','left')}${T('Қалдарыңыз',256,160,80,{maxW:400,sw:14})}${T('қалай?',256,260,100,{fill:GOLD,sw:16,maxW:400})}${sparkle(455,440,26)}`,
  'shukir-jaqsy':t=>`${bubble(30,30,452,330,'url(#gGr)','right')}${T('Шүкір, жақсы!',256,110,76,{maxW:410,sw:14})}${T('Өздеріңіз',256,200,62,{fill:GOLD,sw:12,maxW:400})}${T('қалайсыздар?',256,275,62,{fill:GOLD,sw:12,maxW:400})}<g transform="translate(110,440) rotate(-12)">${heart(0,0,1.2)}</g>`,
  'hanymdar-men-myrzalar':t=>G('mic','gold',[['Ханымдар',84,'#fff',BLUE],['мен',58,GOLD],['мырзалар!',84,'#fff',BLUE]],{r:100,cy:125}),
  'habarlandyru':t=>`${burst(256,170,150,118,16,0,'url(#gG)')}<g transform="translate(${256-80},${170-80}) scale(${160/24})" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g stroke="${NAVY}" stroke-width="4.6">${IC.megaphone}</g>${IC.megaphone}</g>${T('Хабарландыру!',256,400,96,{fill:'#fff',stroke:'#c62a12',sw:18,maxW:470})}`,
  'komek-kerek':t=>G('buoy','red',[['Көмек',100],['керек!',100,GOLD]]),
  'tapsyrma-oryndaldy':t=>G('checksq','green',[['Тапсырма',90],['орындалды!',90,GOLD]]),
  'keshigip-jatyrmyn':t=>G('clock','gold',[['Кешігіп',96,'#fff',BLUE],['жатырмын',96,'#fff',BLUE]]),
+});
+
+Object.assign(ST,{
+ 'tynysh-otyrynyz':t=>{const PL='#7a3f86';
+   const blush=(x)=>`<ellipse cx="${x}" cy="195" rx="24" ry="14" fill="#ff9fbf" opacity=".85"/>`;
+   return `<circle cx="256" cy="165" r="128" fill="url(#gSoft)" stroke="${PL}" stroke-width="7"/>
+   <path d="M190 150 q20 -22 40 0" fill="none" stroke="${PL}" stroke-width="8" stroke-linecap="round"/>
+   <path d="M282 150 q20 -22 40 0" fill="none" stroke="${PL}" stroke-width="8" stroke-linecap="round"/>
+   ${blush(178)}${blush(334)}
+   <ellipse cx="256" cy="222" rx="20" ry="10" fill="#e2607f" stroke="${PL}" stroke-width="5"/>
+   <rect x="244" y="182" width="26" height="100" rx="13" fill="#ffd2b8" stroke="${PL}" stroke-width="6"/>
+   <rect x="214" y="258" width="86" height="64" rx="28" fill="#ffd2b8" stroke="${PL}" stroke-width="6"/>
+   <path d="M232 276 h40 M232 292 h40 M232 306 h36" stroke="${PL}" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+   <path d="M250 192 q7 -5 14 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+   ${T('шшш...',415,75,46,{font:'Nunito',w:900,fill:'#c9a7ff',stroke:PL,sw:10,maxW:150,rot:12})}
+   <g transform="translate(95,95) rotate(-15)">${heart(0,0,.55,'#ffb3cf')}</g><g transform="translate(420,250) rotate(12)">${heart(0,0,.42,'#ffb3cf')}</g>
+   ${T('Тыныш',256,375,100,{font:'Nunito',w:900,fill:'#ffb3cf',stroke:PL,sw:18,maxW:440})}
+   ${T('отырыңыз ♡',256,452,80,{font:'Nunito',w:900,fill:'#fff',stroke:PL,sw:16,maxW:450})}`},
 });
 
 delete ST['iske-sat'];
