@@ -89,7 +89,6 @@ whoosh(13.15, .7)
 riser(13.25, 1.0, .25); thump(14.38, .5); sparkle(14.4, .9, .16, 3)
 for i in range(4):
     pop(14.85 + i * .18, .35, 800 + 120 * i, -.4 + i * .27)
-    for k in range(10): tick(14.9 + i * .18 + k * .09, .14, -.4 + i * .27)
 whoosh(18.35, .65)
 # ---- S5 calendar + flaps
 thump(18.85, .45); tick(18.4, .3); pop(18.42, .25, 900)
