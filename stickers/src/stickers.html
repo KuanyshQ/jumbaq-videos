@@ -5,6 +5,14 @@
 <link rel="stylesheet" href="../node_modules/@fontsource/nunito/900.css">
 <link rel="stylesheet" href="../node_modules/@fontsource/amiri/700.css">
 <style>html,body{margin:0;width:512px;height:512px;background:transparent;overflow:hidden}svg{display:block}</style>
+<link rel="stylesheet" href="../node_modules/@fontsource/bad-script/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/pacifico/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/lobster/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/caveat/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/cormorant-garamond/600-italic.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/cormorant-garamond/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/press-start-2p/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/pangolin/400.css">
 </head><body>
 <svg id="sv" width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs>
@@ -25,6 +33,7 @@
   <linearGradient id="gPinkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e7"/><stop offset="1" stop-color="#ff9fc5"/></linearGradient>
   <linearGradient id="gMint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3fbf0"/><stop offset="1" stop-color="#9fe0c4"/></linearGradient>
   <linearGradient id="gGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7a0"/><stop offset="1" stop-color="#17a85a"/></linearGradient>
+  <filter id="neon" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <path id="ring" d="M256,256 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
 </defs>
 <g id="root" filter="url(#die)"></g>
@@ -35,10 +44,10 @@ const ctx=document.createElement('canvas').getContext('2d');
 const TAU=Math.PI*2, S=Math.sin, C=Math.cos;
 const ease=x=>1-Math.pow(1-x,3);
 // text with thick stroke underlay, auto-fit to maxW
-function T(str,x,y,size,{fill='#fff',stroke=NAVY,sw=14,maxW=440,w=900,anchor='middle',font='Rubik',rot=0,sc=1}={}){
-  ctx.font=`${w} ${size}px ${font}`;const mw=ctx.measureText(str).width;if(mw>maxW)size*=maxW/mw;
+function T(str,x,y,size,{fill='#fff',stroke=NAVY,sw=14,maxW=440,w=900,anchor='middle',font='Rubik',rot=0,sc=1,st=''}={}){
+  ctx.font=`${st} ${w} ${size}px "${font}"`;const mw=ctx.measureText(str).width;if(mw>maxW)size*=maxW/mw;
   const tr=`translate(${x},${y}) rotate(${rot}) scale(${sc})`;
-  const base=`font-family="${font}" font-weight="${w}" font-size="${size.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"`;
+  const base=`font-family="'${font}'" font-style="${st||'normal'}" font-weight="${w}" font-size="${size.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"`;
   return `<g transform="${tr}"><text ${base} fill="${stroke}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round">${str}</text><text ${base} fill="${fill}">${str}</text></g>`;
 }
 const img=(href,x,y,w,h,extra='')=>`<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
@@ -319,10 +328,54 @@ Object.assign(ST,{
    ${soft2(378,457,'#c8f1df','#fff',MN)}`},
 });
 
+function leaf(x,y,a,l,c,st){return `<path transform="translate(${x},${y}) rotate(${a})" d="M0 0 C${l*.3} ${-l*.35} ${l*.75} ${-l*.3} ${l} 0 C${l*.75} ${l*.3} ${l*.3} ${l*.35} 0 0Z" fill="${c}" stroke="${st}" stroke-width="3"/>`}
+function branch(x,y,sc,rot,c='#c9a27e',lc='#e8cdb5'){let o=`<g transform="translate(${x},${y}) rotate(${rot}) scale(${sc})"><path d="M0 0 C40 -10 90 -10 150 -40" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
+  [[30,-4,-60],[30,-4,40],[70,-12,-70],[70,-12,30],[110,-24,-55],[110,-24,45]].forEach(([a,b,r])=>o+=leaf(a,b,r,34,lc,c));return o+leaf(150,-40,-25,30,lc,c)+'</g>'}
+function pxHeart(x,y,u,c,st){const m=['.XX.XX.','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'];let o='';m.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==='X')o+=`<rect x="${x+i*u}" y="${y+j*u}" width="${u}" height="${u}" fill="${c}" stroke="${st}" stroke-width="2"/>`}));return o}
+Object.assign(ST,{
+ 'tynysh-O-kaligrafiya':t=>{const RG='#b5677d';return `
+   ${branch(330,95,.75,-18)}${branch(445,385,.9,172)}
+   ${T('Тыныш',256,205,140,{font:'Bad Script',w:400,fill:RG,stroke:'#fff',sw:0,maxW:420})}
+   ${T('отырыңыз',270,330,104,{font:'Bad Script',w:400,fill:RG,stroke:'#fff',sw:0,maxW:420})}
+   <path d="M150 395 C220 375 300 415 370 390" fill="none" stroke="#d4a373" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="380" cy="388" r="6" fill="#d4a373"/>${heart(95,410,.3,'#f2b8c6',RG)}`},
+ 'tynysh-P-minimal':t=>{const TC='#8c6b55',SG='#9caf88';return `
+   <rect x="66" y="120" width="380" height="270" rx="135" fill="#f6ece1" stroke="${TC}" stroke-width="5"/>
+   <rect x="82" y="136" width="348" height="238" rx="119" fill="none" stroke="#d6b99a" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+   ${T('тыныш',256,225,92,{font:'Cormorant Garamond',w:600,st:'italic',fill:TC,stroke:'#fff',sw:0,maxW:300})}
+   ${T('отырыңыз',256,302,62,{font:'Cormorant Garamond',w:600,fill:SG,stroke:'#fff',sw:0,maxW:300})}
+   <path d="M200 340 h112" stroke="#d6b99a" stroke-width="2"/>
+   ${branch(355,130,.75,-120,SG,'#c8d6b9')}${branch(160,385,.6,60,SG,'#c8d6b9')}
+   <circle cx="256" cy="98" r="10" fill="#e9c46a" stroke="${TC}" stroke-width="3"/>`},
+ 'tynysh-Q-neon':t=>{const glow=(txt,y,sz,c,f)=>`<g filter="url(#neon)">${T(txt,256,y,sz,{font:f,w:400,fill:c,stroke:c,sw:0,maxW:380})}</g>${T(txt,256,y,sz,{font:f,w:400,fill:'#fff',stroke:'#fff',sw:0,maxW:380,sc:1})}`;
+   return `<rect x="46" y="86" width="420" height="340" rx="48" fill="#1e1433" stroke="#3a2a5e" stroke-width="6"/>
+   <rect x="66" y="106" width="380" height="300" rx="34" fill="none" stroke="#ff4fa3" stroke-width="4" filter="url(#neon)" opacity=".9"/>
+   ${glow('Тыныш',205,110,'#ff4fa3','Pacifico')}${glow('отырыңыз',315,74,'#5ee7ff','Pacifico')}
+   <path transform="translate(256,372) scale(.32)" d="M0 30 C-60 -10 -40 -70 0 -40 C40 -70 60 -10 0 30Z" fill="none" stroke="#ffe066" stroke-width="10" filter="url(#neon)"/>
+   <circle cx="110" cy="70" r="6" fill="#3a2a5e"/><circle cx="402" cy="70" r="6" fill="#3a2a5e"/><path d="M110 70 L80 110 M402 70 L432 110" stroke="#3a2a5e" stroke-width="5"/>`},
+ 'tynysh-R-retro':t=>{const cs=['#ff8fab','#ffb36b','#ffe08a','#9ee6c8'];let arc='';cs.forEach((c,i)=>{const r=200-i*34;arc+=`<path d="M${256-r} 300 A${r} ${r} 0 0 1 ${256+r} 300 Z" fill="${c}" stroke="#7a3b2e" stroke-width="5"/>`});
+   const L=(txt,y,sz)=>{let o='';[['#7a3b2e',9],['#ff6b6b',6],['#ffb36b',3]].forEach(([c,d])=>o+=T(txt,256+d,y+d,sz,{font:'Lobster',w:400,fill:c,stroke:'#7a3b2e',sw:8,maxW:440}));return o+T(txt,256,y,sz,{font:'Lobster',w:400,fill:'#fff8e7',stroke:'#7a3b2e',sw:8,maxW:440})};
+   return `${arc}<path d="M50 300 H462" stroke="#7a3b2e" stroke-width="5"/>${L('Тыныш',210,120)}${L('отырыңыз',360,96)}
+   ${sparkle(450,90,22,1,'#fff8e7')}${sparkle(70,420,16,1,'#ffe08a')}`},
+ 'tynysh-S-qagaz':t=>{const INK='#3d3550';let edge='M70 110';for(let x=70;x<=442;x+=12)edge+=` L${x} ${110+(x/12%2?6:-4)}`;edge+=' L442 410';for(let x=442;x>=70;x-=12)edge+=` L${x} ${410+(x/12%2?5:-5)}`;edge+='Z';
+   return `<g transform="rotate(-4 256 260)"><path d="${edge}" fill="#fffaf0" stroke="#d9cbb3" stroke-width="3"/>
+   <g stroke="#cde3f5" stroke-width="2">${[170,230,290,350].map(y=>`<path d="M90 ${y} H422"/>`).join('')}</g><path d="M120 112 V408" stroke="#f4b6c2" stroke-width="2"/>
+   ${T('Тыныш',266,200,104,{font:'Caveat',w:700,fill:INK,stroke:'#fff',sw:0,maxW:300})}${T('отырыңыз',266,300,92,{font:'Caveat',w:700,fill:'#d6336c',stroke:'#fff',sw:0,maxW:300})}
+   <path d="M170 340 C240 322 320 352 380 332" fill="none" stroke="#d6336c" stroke-width="5" stroke-linecap="round"/>
+   <path transform="translate(380,385) scale(.42)" d="M0 30 C-60 -10 -40 -70 0 -40 C40 -70 60 -10 0 30Z" fill="none" stroke="#d6336c" stroke-width="9" stroke-linejoin="round"/></g>
+   <rect x="180" y="78" width="150" height="44" fill="#ffb3c7" opacity=".85" transform="rotate(-8 255 100)"/><rect x="180" y="78" width="150" height="44" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".7" transform="rotate(-8 255 100)"/>
+   <rect x="365" y="400" width="110" height="38" fill="#b9e4d0" opacity=".9" transform="rotate(35 420 419)"/>`},
+ 'tynysh-T-piksel':t=>{const DK='#3b2457';let border='';for(let i=0;i<25;i++){border+=`<rect x="${56+i*16}" y="96" width="16" height="16" fill="${i%2?'#ff8fb8':'#ffd1e3'}"/><rect x="${56+i*16}" y="400" width="16" height="16" fill="${i%2?'#ffd1e3':'#ff8fb8'}"/>`}
+   return `<rect x="56" y="96" width="400" height="320" fill="#fff0f6" stroke="${DK}" stroke-width="8"/>${border}<rect x="56" y="96" width="400" height="320" fill="none" stroke="${DK}" stroke-width="8"/>
+   ${pxHeart(214,130,12,'#ff5c93',DK)}
+   ${T('ТЫНЫШ',256,265,56,{font:'Press Start 2P',w:400,fill:'#ff5c93',stroke:DK,sw:10,maxW:340})}
+   ${T('ОТЫРЫҢЫЗ',256,345,38,{font:'Press Start 2P',w:400,fill:'#fff',stroke:DK,sw:9,maxW:350})}`},
+});
+
 delete ST['iske-sat'];
 window.IDS=Object.keys(ST);
 window.draw=(id,t)=>{document.getElementById('root').innerHTML=ST[id](t)};
-window.ready=Promise.all([document.fonts.load('900 40px Rubik','ҚҰӘҒҢӨҮІ'),document.fonts.load('800 40px Rubik','ҚҰӘ'),document.fonts.load('700 40px Amiri','ﷺ'),document.fonts.ready,
+window.ready=Promise.all([document.fonts.load('900 40px Rubik','ҚҰӘҒҢӨҮІ'),document.fonts.load('800 40px Rubik','ҚҰӘ'),document.fonts.load('700 40px Amiri','ﷺ'),...[['400','Bad Script'],['400','Pacifico'],['400','Lobster'],['700','Caveat'],['italic 600','Cormorant Garamond'],['600','Cormorant Garamond'],['400','Press Start 2P'],['400','Pangolin']].map(([w,f])=>document.fonts.load(`${w} 40px "${f}"`,'Тыныш отырыңыз ҚҰӘ')),document.fonts.ready,
   ...['mark.png','mark_blue.png','mark_navy.png','wordmark_navy.png'].map(s=>{const i=new Image();i.src=s;return i.decode()})]);
 </script>
 </body></html>
