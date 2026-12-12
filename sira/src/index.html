@@ -2,24 +2,24 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="../node_modules/@fontsource/unbounded/400.css">
-<link rel="stylesheet" href="../node_modules/@fontsource/unbounded/600.css">
-<link rel="stylesheet" href="../node_modules/@fontsource/unbounded/800.css">
-<link rel="stylesheet" href="../node_modules/@fontsource/unbounded/900.css">
-<link rel="stylesheet" href="../node_modules/@fontsource/montserrat/500.css">
-<link rel="stylesheet" href="../node_modules/@fontsource/montserrat/700.css">
-<link rel="stylesheet" href="../node_modules/@fontsource/montserrat/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/rubik/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/rubik/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/rubik/900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/nunito/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/nunito/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/nunito/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/nunito/900.css">
 <link rel="stylesheet" href="../node_modules/@fontsource/amiri/700.css">
 <style>
   :root{--gold:#ffc94a;--gold2:#ff9a1f;--em:#06362d;--em2:#0d5a49;--ink:#04201b;--cream:#fff6e0}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
-  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,Inter,sans-serif;color:#fff}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Nunito,sans-serif;color:#fff}
   canvas{position:absolute;left:0;top:0}
   .scene{position:absolute;inset:0;opacity:0}
   .abs{position:absolute}
   .center{left:0;right:0;text-align:center}
-  .U{font-family:Unbounded,sans-serif}
+  .U{font-family:Rubik,sans-serif}
   .saw{font-family:Amiri,serif;font-weight:700}
   .goldtxt{background:linear-gradient(180deg,#fff3b0 0%,#ffd34d 38%,#ff9f1c 70%,#d96a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .mask{overflow:hidden;display:block}
@@ -32,20 +32,20 @@
   .pip{width:40px;height:40px;border-radius:50%;margin:auto;background:radial-gradient(circle at 35% 30%,#2bb38d,#0b5e4b 70%);box-shadow:inset 0 3px 6px rgba(0,0,0,.4)}
   .pip.r{background:radial-gradient(circle at 35% 30%,#ff7a59,#c62a12 70%)}
   /* title */
-  #tSira{font-family:Unbounded;font-weight:900;font-size:270px;line-height:1;letter-spacing:-.02em}
+  #tSira{font-family:Rubik;font-weight:900;font-size:270px;line-height:1;letter-spacing:-.02em}
   .extr{text-shadow:0 2px 0 #d06a00,0 4px 0 #c45f00,0 6px 0 #b55500,0 8px 0 #a54b00,0 10px 0 #934100,0 12px 0 #803700,0 26px 40px rgba(0,0,0,.55)}
   .extr2{text-shadow:0 2px 0 #0a4a3c,0 4px 0 #09443a,0 6px 0 #083d33,0 8px 0 #07362d,0 18px 30px rgba(0,0,0,.5)}
   #tMono span{display:inline-block}
   /* montage */
   #cap{position:absolute;left:70px;bottom:300px;right:70px}
-  #capBig{font-family:Unbounded;font-weight:900;font-size:150px;line-height:1;letter-spacing:-.01em}
+  #capBig{font-family:Rubik;font-weight:900;font-size:172px;line-height:1;letter-spacing:-.01em}
   #capSub{display:inline-block;margin-top:26px;padding:14px 26px;background:var(--gold);color:var(--ink);font-weight:800;font-size:42px;border-radius:14px}
   #bars{position:absolute;left:40px;right:40px;top:60px;display:flex;gap:10px}
   #bars div{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
   #bars i{display:block;height:100%;background:#fff;width:0}
   #rec{position:absolute;left:40px;top:100px}
   /* box */
-  #boxWrap{position:absolute;left:90px;top:620px;width:900px;height:590px;perspective:1600px}
+  #boxWrap{position:absolute;left:90px;top:610px;width:900px;height:608px;perspective:1600px}
   #boxIn{position:absolute;inset:0;transform-style:preserve-3d;border-radius:18px}
   #boxImg{position:absolute;inset:0;width:100%;height:100%;border-radius:18px;box-shadow:0 50px 90px rgba(0,0,0,.6),0 0 0 3px rgba(255,214,102,.6)}
   #boxShine{position:absolute;inset:0;border-radius:18px;overflow:hidden;mix-blend-mode:screen}
@@ -53,20 +53,20 @@
   #boxSide{position:absolute;right:-1px;top:0;width:60px;height:100%;background:linear-gradient(90deg,#6aa3d8,#2d6aa8);transform-origin:right center;transform:rotateY(-90deg);border-radius:0 8px 8px 0}
   .stat{position:absolute;width:440px;height:170px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:2px solid rgba(255,214,102,.5);display:flex;align-items:center;gap:26px;padding:0 30px}
   .stat svg{width:84px;height:84px;flex:none}
-  .stat b{font-family:Unbounded;font-weight:900;font-size:66px;line-height:1;display:block}
+  .stat b{font-family:Rubik;font-weight:900;font-size:66px;line-height:1;display:block}
   .stat small{font-weight:700;font-size:28px;letter-spacing:.14em;opacity:.85}
   /* calendar */
-  .label{font-family:Unbounded;font-weight:900;font-size:110px;letter-spacing:-.01em}
+  .label{font-family:Rubik;font-weight:900;font-size:136px;letter-spacing:-.01em}
   #cal{position:absolute;left:290px;top:520px;width:500px;height:560px;perspective:1400px}
   #calIn{position:absolute;inset:0;border-radius:44px;background:var(--cream);box-shadow:0 40px 80px rgba(0,0,0,.5);overflow:hidden;transform-origin:50% 0}
-  #calTop{height:150px;background:linear-gradient(180deg,#ff6a3d,#e0401b);display:flex;align-items:center;justify-content:center;font-family:Unbounded;font-weight:800;font-size:48px;letter-spacing:.06em}
-  #calDay{font-family:Unbounded;font-weight:900;font-size:300px;line-height:1;color:var(--ink);text-align:center;margin-top:10px}
+  #calTop{height:150px;background:linear-gradient(180deg,#ff6a3d,#e0401b);display:flex;align-items:center;justify-content:center;font-family:Rubik;font-weight:800;font-size:48px;letter-spacing:.06em}
+  #calDay{font-family:Rubik;font-weight:900;font-size:300px;line-height:1;color:var(--ink);text-align:center;margin-top:10px}
   #calDow{color:#a0461f;text-align:center;font-weight:800;font-size:36px;letter-spacing:.2em;margin-top:-6px}
   .ring{position:absolute;top:-34px;width:34px;height:84px;border-radius:18px;background:linear-gradient(#ddd,#888);box-shadow:0 4px 8px rgba(0,0,0,.4)}
   #flap{position:absolute;left:0;right:0;top:1200px;display:flex;justify-content:center;gap:16px}
-  .fl{width:170px;height:240px;border-radius:24px;background:linear-gradient(180deg,#123f36 0 49.5%,#0a2e27 50.5% 100%);box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,214,102,.35);font-family:Unbounded;font-weight:900;font-size:170px;line-height:240px;text-align:center;color:var(--gold);position:relative;overflow:hidden}
+  .fl{width:170px;height:240px;border-radius:24px;background:linear-gradient(180deg,#123f36 0 49.5%,#0a2e27 50.5% 100%);box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,214,102,.35);font-family:Rubik;font-weight:900;font-size:170px;line-height:240px;text-align:center;color:var(--gold);position:relative;overflow:hidden}
   .fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:rgba(0,0,0,.6)}
-  .colon{font-family:Unbounded;font-weight:900;font-size:150px;line-height:240px;color:var(--gold)}
+  .colon{font-family:Rubik;font-weight:900;font-size:150px;line-height:240px;color:var(--gold)}
   /* where */
   #pin{position:absolute;left:440px;top:0;width:200px;height:260px}
   #placeCard{position:absolute;left:70px;right:70px;top:1180px;padding:50px 50px 56px;border-radius:44px;background:linear-gradient(160deg,rgba(6,54,45,.92),rgba(4,32,27,.95));border:2px solid rgba(255,214,102,.55);box-shadow:0 40px 80px rgba(0,0,0,.55)}
@@ -75,7 +75,7 @@
   .row{display:flex;align-items:center;gap:30px;margin:22px 0}
   .row .ic{width:96px;height:96px;border-radius:28px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
   .row .ic svg{width:56px;height:56px}
-  .row b{font-family:Unbounded;font-weight:800;font-size:52px;display:block;line-height:1.1}
+  .row b{font-family:Rubik;font-weight:800;font-size:52px;display:block;line-height:1.1}
   .row small{font-size:30px;font-weight:600;opacity:.8}
   #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
   #vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
@@ -93,7 +93,7 @@
     <div class="abs center" style="top:690px">
       <div class="mask"><span id="h0" class="chip" style="color:var(--gold)">ҚАРАҒАНДЫ · 2026</span></div>
       <div class="mask" style="margin-top:50px"><span id="h1" class="U" style="font-weight:900;font-size:118px;line-height:1.08">ЕРІКТІЛЕР,</span></div>
-      <div class="mask"><span id="h2" class="U" style="font-weight:900;font-size:84px;line-height:1.15">ДАЙЫНСЫҢДАР</span></div>
+      <div class="mask"><span id="h2" class="U" style="font-weight:900;font-size:100px;line-height:1.12">ДАЙЫНСЫҢДАР</span></div>
       <div class="mask"><span id="h3" class="U goldtxt" style="font-weight:900;font-size:150px;line-height:1.1">МА?</span></div>
     </div>
   </div>
@@ -108,7 +108,7 @@
       <div id="tSira" class="goldtxt">СИРА</div>
     </div>
     <div class="abs center" style="top:1020px">
-      <div id="tMono" class="U extr2" style="font-weight:900;font-size:86px;letter-spacing:.01em"></div>
+      <div id="tMono" class="U extr2" style="font-weight:900;font-size:104px;letter-spacing:.01em"></div>
     </div>
     <div class="abs center" style="top:1170px"><span id="tSub" class="chip">ҮСТЕЛ ОЙЫНЫ</span></div>
   </div>
@@ -125,8 +125,8 @@
   <div class="scene" id="s4">
     <div class="abs center" style="top:230px">
       <div class="mask"><span id="b0" class="chip" style="color:var(--gold)">ОЙЫН ТУРАЛЫ</span></div>
-      <div class="mask" style="margin-top:30px"><span id="b1" class="U goldtxt" style="font-weight:900;font-size:92px;line-height:1.05">АДАМЗАТТЫҢ</span></div>
-      <div class="mask"><span id="b2" class="U goldtxt" style="font-weight:900;font-size:92px;line-height:1.1">АСЫЛ ТӘЖІ</span></div>
+      <div class="mask" style="margin-top:30px"><span id="b1" class="U goldtxt" style="font-weight:900;font-size:110px;line-height:1.05">АДАМЗАТТЫҢ</span></div>
+      <div class="mask"><span id="b2" class="U goldtxt" style="font-weight:900;font-size:110px;line-height:1.1">АСЫЛ ТӘЖІ</span></div>
     </div>
     <div id="boxWrap"><div id="boxIn"><img id="boxImg" src="box.jpg"><div id="boxShine"><i></i></div></div></div>
     <div id="bDesc" class="abs center" style="top:1270px;font-size:36px;font-weight:600;line-height:1.4;padding:0 90px;opacity:.95">Пайғамбарымыздың <span class="saw" style="font-size:46px;color:var(--gold)">ﷺ</span> өмірбаяны<br>бойынша отбасылық үстел ойыны</div>
@@ -161,8 +161,8 @@
   <!-- S7 CTA -->
   <div class="scene" id="s7">
     <div class="abs center" style="top:230px">
-      <div class="mask"><span id="c0" class="U" style="font-weight:900;font-size:100px;line-height:1.08">КЕЛІҢДЕР,</span></div>
-      <div class="mask"><span id="c1" class="U goldtxt" style="font-weight:900;font-size:84px;line-height:1.15">БІРГЕ ОЙНАЙЫҚ!</span></div>
+      <div class="mask"><span id="c0" class="U" style="font-weight:900;font-size:120px;line-height:1.08">КЕЛІҢДЕР,</span></div>
+      <div class="mask"><span id="c1" class="U goldtxt" style="font-weight:900;font-size:100px;line-height:1.15">БІРГЕ ОЙНАЙЫҚ!</span></div>
       <div class="mask" style="margin-top:22px"><span id="c2" style="font-weight:600;font-size:34px;opacity:.9">Сира монополиясы · Құранға қызмет еріктілері</span></div>
     </div>
     <div id="ctaCard">
@@ -171,7 +171,6 @@
       <div class="row" id="r2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#04201b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>«Тағам»</b><small>Язев көшесі, 9/4 · Қарағанды</small></div></div>
     </div>
     <div class="abs center" id="cLogo" style="top:1450px"><img src="logo.png" style="width:170px"></div>
-    <div class="abs center" id="cFoot" style="top:1770px;font-weight:700;font-size:26px;letter-spacing:.2em;opacity:.7">ОЙЫН: SIRATANU.KZ</div>
   </div>
 
   <div id="vign"></div>
@@ -377,7 +376,6 @@ function render(t){
     for(let i=0;i<3;i++){const k=p(t7,.8+i*.2,1.2+i*.2);$('r'+i).style.transform=`translateX(${(1-eo(k))*-120}px)`;$('r'+i).style.opacity=k}
     const lk=p(t7,1.6,2.2);$('cLogo').style.opacity=lk;$('cLogo').style.transform=`scale(${eback(lk)})`;
     $('cLogo').firstChild.style.filter=`drop-shadow(0 0 ${18+12*Math.sin(t*4)}px rgba(255,201,74,.75))`;
-    $('cFoot').style.opacity=.7*p(t7,2.0,2.5);
     const pulse=1+.025*Math.sin(t*5)*p(t7,2,2.5);$('c1').style.transform+=` scale(${pulse})`;
     const fo=p(t7,4.9,5.4);$('stage').style.filter=`brightness(${1-fo})`;
   } else $('stage').style.filter='none';
