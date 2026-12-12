@@ -23,6 +23,7 @@
   <radialGradient id="gSoft" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe0a8"/></radialGradient>
   <linearGradient id="gLav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe4ff"/><stop offset="1" stop-color="#cdb6f7"/></linearGradient>
   <linearGradient id="gPinkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e7"/><stop offset="1" stop-color="#ff9fc5"/></linearGradient>
+  <linearGradient id="gMint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3fbf0"/><stop offset="1" stop-color="#9fe0c4"/></linearGradient>
   <linearGradient id="gGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7a0"/><stop offset="1" stop-color="#17a85a"/></linearGradient>
   <path id="ring" d="M256,256 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
 </defs>
@@ -284,6 +285,38 @@ Object.assign(ST,{
    <path d="M186 258 h46 M186 274 h46 M280 258 h46 M280 274 h46" stroke="#c9b6e8" stroke-width="4" stroke-linecap="round"/>
    ${flower(330,70,14,'#fff','#ffd36b')}${flower(70,150,12)}${flower(445,200,11,'#ffd6e7')}
    ${soft2(375,455,'#e5d4ff','#fff','#7d5aa6')}`,
+});
+
+const face=(x,y,k,st)=>`<path d="M${x-28*k} ${y} q${12*k} ${-12*k} ${24*k} 0 M${x+4*k} ${y} q${12*k} ${-12*k} ${24*k} 0" fill="none" stroke="${st}" stroke-width="${6*Math.min(1,k)+1}" stroke-linecap="round"/>
+  <ellipse cx="${x-34*k}" cy="${y+18*k}" rx="${13*k}" ry="${8*k}" fill="#ff9fbf" opacity=".85"/><ellipse cx="${x+34*k}" cy="${y+18*k}" rx="${13*k}" ry="${8*k}" fill="#ff9fbf" opacity=".85"/>
+  <path d="M${x-8*k} ${y+22*k} q${8*k} ${7*k} ${16*k} 0" fill="none" stroke="${st}" stroke-width="5" stroke-linecap="round"/>`;
+Object.assign(ST,{
+ 'tynysh-K-ai':t=>{const NV='#4b4f9e';return `
+   <path d="M300 40 A130 130 0 1 0 380 270 A105 105 0 1 1 300 40Z" fill="#fff1b8" stroke="${NV}" stroke-width="7" stroke-linejoin="round"/>
+   <path d="M196 150 q12 10 24 0" fill="none" stroke="${NV}" stroke-width="6" stroke-linecap="round"/>
+   <ellipse cx="196" cy="176" rx="15" ry="9" fill="#ffb3cf" opacity=".9"/><path d="M214 196 q8 6 16 0" fill="none" stroke="${NV}" stroke-width="5" stroke-linecap="round"/>
+   ${bow(250,70,.45,'#c9b6ff').replaceAll(RO,NV)}
+   ${sparkle(380,90,26,1,'#fff1a8')}${sparkle(430,190,16,1,'#ffd6e7')}${sparkle(345,250,14,1,'#fff1a8')}
+   ${soft2(375,455,'#c9d4ff','#fff',NV)}`},
+ 'tynysh-L-gul':t=>{let p='';for(let i=0;i<10;i++){const a=i*TAU/10;p+=`<ellipse cx="${(256+C(a)*92).toFixed(1)}" cy="${(160+S(a)*92).toFixed(1)}" rx="46" ry="30" transform="rotate(${a*180/Math.PI} ${(256+C(a)*92).toFixed(1)} ${(160+S(a)*92).toFixed(1)})" fill="${i%2?'#fff':'#ffe0ee'}" stroke="${RO}" stroke-width="5"/>`}
+   return `<path d="M256 250 C250 290 262 300 256 330" stroke="#5fae7a" stroke-width="12" fill="none" stroke-linecap="round"/>
+   ${p}<circle cx="256" cy="160" r="72" fill="#ffd86b" stroke="${RO}" stroke-width="6"/>${face(256,158,1,RO)}
+   ${sparkle(70,70,18,1,'#fff1a8')}${sparkle(445,280,16,1,'#fff1a8')}
+   ${soft2(378,457,'#ffc2dc','#fff',RO)}`},
+ 'tynysh-M-bulut':t=>{const cols=['#ffb3c7','#ffd59e','#fff1a8','#b8ecc9','#b9dcff','#d7c4ff'];let rb='';cols.forEach((c,i)=>{const r=190-i*20;rb+=`<path d="M${256-r} 250 A${r} ${r} 0 0 1 ${256+r} 250" fill="none" stroke="${c}" stroke-width="22"/>`});
+   const CL='#8a6bb8';const cl=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-70 30 C-100 30 -100 -10 -70 -10 C-70 -45 -20 -55 -5 -30 C10 -60 65 -50 60 -10 C95 -10 95 30 65 30Z" fill="#fff" stroke="${CL}" stroke-width="${6/s}" stroke-linejoin="round"/></g>`;
+   return `<g transform="translate(256,170) scale(.84) translate(-256,-170)"><g stroke="${CL}" stroke-width="0">${rb}</g><path d="M66 250 A190 190 0 0 1 446 250" fill="none" stroke="${CL}" stroke-width="5"/><path d="M164 250 A92 92 0 0 1 348 250" fill="none" stroke="${CL}" stroke-width="5"/>
+   ${cl(100,250,1.15)}${cl(412,250,1.15)}${face(100,256,.75,CL)}${face(412,256,.75,CL)}</g>
+   ${soft2(372,452,'#d7c4ff','#fff',CL)}`},
+ 'tynysh-N-qyz2':t=>{const MN='#3f8f7a';return `
+   <path d="M256 30 C170 30 146 96 148 150 C150 196 132 230 120 300 H392 C380 230 362 196 364 150 C366 96 342 30 256 30Z" fill="url(#gMint)" stroke="${MN}" stroke-width="7" stroke-linejoin="round"/>
+   <path d="M196 58 C176 74 166 98 166 124" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+   <ellipse cx="256" cy="148" rx="70" ry="74" fill="#ffe3d1" stroke="${MN}" stroke-width="6"/>
+   ${face(256,148,.95,MN)}
+   <path d="M210 262 C210 240 232 232 256 240 C280 232 302 240 302 262 C302 284 280 292 256 284 C232 292 210 284 210 262Z" fill="#ffe3d1" stroke="${MN}" stroke-width="6"/>
+   <path d="M256 242 V282" stroke="${MN}" stroke-width="4" stroke-linecap="round"/>
+   ${flower(330,62,14,'#fff','#ffd36b')}${heart(90,140,.45,'#ffb3cf',MN)}${heart(425,200,.38,'#ffb3cf',MN)}${sparkle(80,250,14,1,'#fff1a8')}
+   ${soft2(378,457,'#c8f1df','#fff',MN)}`},
 });
 
 delete ST['iske-sat'];
