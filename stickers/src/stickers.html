@@ -21,6 +21,7 @@
   <linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fa3"/><stop offset="1" stop-color="#e5294f"/></linearGradient>
   <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#d81e3a"/></linearGradient>
   <radialGradient id="gSoft" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe0a8"/></radialGradient>
+  <linearGradient id="gLav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe4ff"/><stop offset="1" stop-color="#cdb6f7"/></linearGradient>
   <linearGradient id="gGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7a0"/><stop offset="1" stop-color="#17a85a"/></linearGradient>
   <path id="ring" d="M256,256 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
 </defs>
@@ -183,6 +184,35 @@ Object.assign(ST,{
    <g transform="translate(95,95) rotate(-15)">${heart(0,0,.55,'#ffb3cf')}</g><g transform="translate(420,250) rotate(12)">${heart(0,0,.42,'#ffb3cf')}</g>
    ${T('Тыныш',256,375,100,{font:'Nunito',w:900,fill:'#ffb3cf',stroke:PL,sw:18,maxW:440})}
    ${T('отырыңыз ♡',256,452,80,{font:'Nunito',w:900,fill:'#fff',stroke:PL,sw:16,maxW:450})}`},
+});
+
+const PL='#7a3f86';
+function cloud(cx,cy,w,h,fill){const r=h*.32;let d=`M${cx-w/2+r} ${cy+h/2}`;
+  return `<path d="M${cx-w/2+40} ${cy+h/2} Q${cx-w/2-10} ${cy+h/2} ${cx-w/2+5} ${cy+h*.12} Q${cx-w/2-25} ${cy-h*.3} ${cx-w/2+60} ${cy-h*.32} Q${cx-w/2+70} ${cy-h/2-30} ${cx-w*.12} ${cy-h/2+5} Q${cx+w*.05} ${cy-h/2-45} ${cx+w*.2} ${cy-h/2+10} Q${cx+w/2+10} ${cy-h/2-5} ${cx+w/2-10} ${cy-h*.08} Q${cx+w/2+35} ${cy+h*.25} ${cx+w/2-40} ${cy+h/2} Z" fill="${fill}" stroke="${PL}" stroke-width="8" stroke-linejoin="round"/>`}
+Object.assign(ST,{
+ 'tynysh-A-bulut':t=>`${cloud(256,250,440,300,'url(#gLav)')}
+   ${T('Тыныш',256,215,104,{font:'Nunito',w:900,fill:'#fff',stroke:PL,sw:16,maxW:360})}
+   ${T('отырыңыз',256,305,84,{font:'Nunito',w:900,fill:'#ffc2dc',stroke:PL,sw:14,maxW:360})}
+   ${T('тсс...',400,445,50,{font:'Nunito',w:900,fill:'#fff',stroke:PL,sw:10,maxW:150,rot:-8})}
+   ${sparkle(70,95,22,1,'#fff1a8')}${sparkle(450,120,16,1,'#fff1a8')}<g transform="translate(110,440) rotate(-14)">${heart(0,0,.6,'#ffb3cf')}</g>`,
+ 'tynysh-B-ayu':t=>{const BR='#c98b5e',DK='#6b3e26';
+   return `<circle cx="160" cy="70" r="44" fill="${BR}" stroke="${DK}" stroke-width="7"/><circle cx="160" cy="70" r="22" fill="#f5c7a9"/>
+   <circle cx="352" cy="70" r="44" fill="${BR}" stroke="${DK}" stroke-width="7"/><circle cx="352" cy="70" r="22" fill="#f5c7a9"/>
+   <ellipse cx="256" cy="165" rx="140" ry="122" fill="${BR}" stroke="${DK}" stroke-width="7"/>
+   <path d="M188 140 q16 -16 32 0 M292 140 q16 -16 32 0" fill="none" stroke="${DK}" stroke-width="8" stroke-linecap="round"/>
+   <ellipse cx="172" cy="182" rx="22" ry="13" fill="#ff9fbf" opacity=".8"/><ellipse cx="340" cy="182" rx="22" ry="13" fill="#ff9fbf" opacity=".8"/>
+   <ellipse cx="256" cy="208" rx="58" ry="44" fill="#f5d3b8" stroke="${DK}" stroke-width="6"/>
+   <ellipse cx="256" cy="188" rx="17" ry="12" fill="${DK}"/>
+   <ellipse cx="256" cy="238" rx="44" ry="34" fill="${BR}" stroke="${DK}" stroke-width="6"/>
+   <circle cx="240" cy="230" r="7" fill="#f5c7a9"/><circle cx="256" cy="226" r="7" fill="#f5c7a9"/><circle cx="272" cy="230" r="7" fill="#f5c7a9"/><ellipse cx="256" cy="249" rx="14" ry="10" fill="#f5c7a9"/>
+   ${T('шш...',420,150,44,{font:'Nunito',w:900,fill:'#fff',stroke:DK,sw:10,maxW:140,rot:10})}
+   ${T('Тыныш',256,358,100,{font:'Nunito',w:900,fill:'#fff',stroke:DK,sw:16,maxW:440})}
+   ${T('отырыңыз ♡',256,445,82,{font:'Nunito',w:900,fill:'#ffc2dc',stroke:DK,sw:15,maxW:450})}`},
+ 'tynysh-C-jazu':t=>{const letters=[...'Тыныш'];const cols=['#ffb3cf','#c9b6ff','#a8e6cf','#ffd59e','#9fd3ff'];
+   let o='';let x=256-letters.length*42;letters.forEach((c,i)=>{o+=T(c,x+i*84+42,175+(i%2?-10:10),130,{font:'Nunito',w:900,fill:cols[i],stroke:PL,sw:18,maxW:120,rot:(i%2?6:-6)})});
+   return `${o}${T('отырыңыз',256,315,108,{font:'Nunito',w:900,fill:'#fff',stroke:PL,sw:18,maxW:440})}
+   <g transform="translate(256,425)"><rect x="-120" y="-38" width="240" height="76" rx="38" fill="#ffe3ee" stroke="${PL}" stroke-width="7"/>${T('тсс... ♡',0,2,50,{font:'Nunito',w:900,fill:PL,stroke:'#ffe3ee',sw:0,maxW:200})}</g>
+   ${sparkle(55,70,20,1,'#fff1a8')}${sparkle(460,270,18,1,'#fff1a8')}<g transform="translate(455,80) rotate(14)">${heart(0,0,.5,'#ffb3cf')}</g>`},
 });
 
 delete ST['iske-sat'];
