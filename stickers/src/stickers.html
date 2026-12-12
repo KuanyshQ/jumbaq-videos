@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/rubik/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/rubik/900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/nunito/900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/amiri/700.css">
+<style>html,body{margin:0;width:512px;height:512px;background:transparent;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="sv" width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+  <filter id="die" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="b"/>
+    <feComponentTransfer in="b" result="d"><feFuncA type="linear" slope="14" intercept="-0.5"/></feComponentTransfer>
+    <feFlood flood-color="#ffffff" result="w"/><feComposite in="w" in2="d" operator="in" result="white"/>
+    <feGaussianBlur in="d" stdDeviation="5" result="sb"/><feOffset in="sb" dy="5" result="so"/>
+    <feFlood flood-color="#0b2a55" flood-opacity=".32"/><feComposite in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5db2f7"/><stop offset="1" stop-color="#1c63c9"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc94a"/><stop offset="1" stop-color="#f08c00"/></linearGradient>
+  <linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fa3"/><stop offset="1" stop-color="#e5294f"/></linearGradient>
+  <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#d81e3a"/></linearGradient>
+  <linearGradient id="gGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7a0"/><stop offset="1" stop-color="#17a85a"/></linearGradient>
+  <path id="ring" d="M256,256 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
+</defs>
+<g id="root" filter="url(#die)"></g>
+</svg>
+<script>
+const NAVY='#0b2a55',BLUE='#1c63c9';
+const ctx=document.createElement('canvas').getContext('2d');
+const TAU=Math.PI*2, S=Math.sin, C=Math.cos;
+const ease=x=>1-Math.pow(1-x,3);
+// text with thick stroke underlay, auto-fit to maxW
+function T(str,x,y,size,{fill='#fff',stroke=NAVY,sw=14,maxW=440,w=900,anchor='middle',font='Rubik',rot=0,sc=1}={}){
+  ctx.font=`${w} ${size}px ${font}`;const mw=ctx.measureText(str).width;if(mw>maxW)size*=maxW/mw;
+  const tr=`translate(${x},${y}) rotate(${rot}) scale(${sc})`;
+  const base=`font-family="${font}" font-weight="${w}" font-size="${size.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"`;
+  return `<g transform="${tr}"><text ${base} fill="${stroke}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round">${str}</text><text ${base} fill="${fill}">${str}</text></g>`;
+}
+const img=(href,x,y,w,h,extra='')=>`<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
+const MARK_AR=1168/1098, WM_AR=533/1305;
+function sparkle(x,y,r,a=1,col='#ffc94a'){const k=r*.28;return `<path d="M${x} ${y-r} Q${x+k} ${y-k} ${x+r} ${y} Q${x+k} ${y+k} ${x} ${y+r} Q${x-k} ${y+k} ${x-r} ${y} Q${x-k} ${y-k} ${x} ${y-r}Z" fill="${col}" stroke="${NAVY}" stroke-width="3" opacity="${a}"/>`}
+function heart(cx,cy,s,fill='url(#gP)'){return `<path transform="translate(${cx},${cy}) scale(${s})" d="M0 30 C-60 -10 -40 -70 0 -40 C40 -70 60 -10 0 30Z" fill="${fill}" stroke="${NAVY}" stroke-width="${6/s}" stroke-linejoin="round"/>`}
+function star8(cx,cy,r,rot,fill,stroke=NAVY,sw=8){let d='';for(let i=0;i<16;i++){const a=rot+i*Math.PI/8,rr=i%2?r*.78:r;d+=(i?'L':'M')+(cx+C(a)*rr).toFixed(1)+' '+(cy+S(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`}
+function burst(cx,cy,r1,r2,n,rot,fill){let d='';for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n,rr=i%2?r2:r1;d+=(i?'L':'M')+(cx+C(a)*rr).toFixed(1)+' '+(cy+S(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="${fill}" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>`}
+function bubble(x,y,w,h,fill,tail='left'){const tx=tail==='left'?x+70:x+w-70;return `<path d="M${x+40} ${y} H${x+w-40} Q${x+w} ${y} ${x+w} ${y+40} V${y+h-40} Q${x+w} ${y+h} ${x+w-40} ${y+h} H${tx+30} L${tx-(tail==='left'?40:-40)} ${y+h+60} L${tx-10} ${y+h} H${x+40} Q${x} ${y+h} ${x} ${y+h-40} V${y+40} Q${x} ${y} ${x+40} ${y}Z" fill="${fill}" stroke="${NAVY}" stroke-width="8" stroke-linejoin="round"/>`}
+
+const ST={
+ // 1 logo tile
+ 'quranga-qyzmet':t=>{const b=1+.04*S(t*TAU);const tilt=4*S(t*TAU);const sh=t*560-150;
+   return `<g transform="translate(256,200) rotate(${tilt}) scale(${b}) translate(-256,-200)">
+   <rect x="96" y="40" width="320" height="320" rx="80" fill="url(#gB)" stroke="${NAVY}" stroke-width="8"/>
+   <clipPath id="cp1"><rect x="100" y="44" width="312" height="312" rx="76"/></clipPath>
+   <g clip-path="url(#cp1)"><rect x="${sh}" y="0" width="60" height="420" fill="#fff" opacity=".35" transform="rotate(25 256 200)"/></g>
+   ${img('mark.png',151,88,210,210*1168/1098)}</g>
+   ${img('wordmark_navy.png',136,382,240,240*WM_AR)}
+   ${sparkle(70,80,22*(.6+.4*S(t*TAU)),1)}${sparkle(450,300,18*(.6+.4*S(t*TAU+2)),1)}`},
+ // 2 volunteers seal
+ 'quranga-eriktileri':t=>{const rot=t*360;const p=1+.05*S(t*TAU*2);
+   return `<circle cx="256" cy="256" r="215" fill="url(#gB)" stroke="${NAVY}" stroke-width="8"/>
+   <circle cx="256" cy="256" r="118" fill="#fff" stroke="${NAVY}" stroke-width="6"/>
+   <g transform="rotate(${-rot} 256 256)"><text font-family="Rubik" font-weight="900" font-size="40" fill="#fff" letter-spacing="2"><textPath href="#ring" startOffset="0" textLength="930" lengthAdjust="spacing">ҚҰРАНҒА ҚЫЗМЕТ ★ ЕРІКТІЛЕРІ ★</textPath></text></g>
+   <g transform="translate(256,256) scale(${p}) translate(-256,-256)">${img('mark_blue.png',191,186,130,130/(1098/1168))}</g>`},
+ // 3 happy volunteer
+ 'erikti-bolganyna':t=>`<g transform="translate(256,118)">${heart(0,0,2.1)}${img('mark.png',-50,-72,100,100*1168/1098)}</g>${sparkle(130,70,22)}${sparkle(390,150,18)}
+   ${T('Ерікті',256,270,92,{fill:'#fff',stroke:BLUE,sw:16})}${T('болғаныңа',256,355,92,{fill:'#fff',stroke:BLUE,sw:16,maxW:450})}${T('қуаныштымын!',256,440,92,{fill:'url(#gG)',stroke:NAVY,sw:16,maxW:460})}`,
+ // 4 Alla razy bolsyn
+ 'alla-razy-bolsyn':t=>{const s=1+.03*S(t*TAU);let sp='';[[70,120,30,0],[440,110,24,1.5],[455,380,30,3],[60,390,22,4.5],[256,50,20,2.2]].forEach(([x,y,r,ph])=>sp+=sparkle(x,y,r*(.55+.45*S(t*TAU+ph)),1));
+   return `${sp}<g transform="translate(256,256) scale(${s}) translate(-256,-256)">${T('Алла разы',256,205,96,{fill:'url(#gG)',sw:18})}${T('болсын!',256,315,104,{fill:'#fff',stroke:BLUE,sw:18})}</g>`},
+ // 5 Barekeldi
+ 'barekeldi':t=>{const bo=1+.08*Math.abs(S(t*TAU*1.5));
+   return `${burst(256,256,225,170,14,t*TAU/7,'url(#gG)')}${burst(256,256,190,150,14,-t*TAU/7,'url(#gB)')}
+   <g transform="translate(256,256) scale(${bo}) rotate(${-6+4*S(t*TAU)})">${T('Бәрекелді!',0,0,110,{maxW:380,sw:18})}</g>`},
+ // 6 Men eriktimin (badge swinging)
+ 'men-eriktimin':t=>{const a=10*S(t*TAU);
+   return `<g transform="rotate(${a} 256 40)"><path d="M256 40 L170 130 M256 40 L342 130" stroke="${NAVY}" stroke-width="10" stroke-linecap="round"/>
+   <circle cx="256" cy="40" r="16" fill="url(#gG)" stroke="${NAVY}" stroke-width="6"/>
+   <rect x="66" y="120" width="380" height="300" rx="44" fill="url(#gB)" stroke="${NAVY}" stroke-width="8"/>
+   <rect x="86" y="140" width="340" height="80" rx="24" fill="#fff" stroke="${NAVY}" stroke-width="5"/>
+   ${img('mark_blue.png',100,150,58,58/(1098/1168))}${T('МЕН',290,182,54,{fill:BLUE,stroke:'#fff',sw:0,maxW:230})}
+   ${T('ЕРІКТІМІН!',256,320,70,{maxW:340,sw:14})}</g>`},
+ // 7 Iske sat
+ 'iske-sat':t=>{const k=(t*1)%1;const up=-14*Math.abs(S(k*TAU));const rot=-8*S(k*TAU);
+   return `<g transform="translate(256,${170+up}) rotate(${rot})"><circle r="130" fill="url(#gG)" stroke="${NAVY}" stroke-width="8"/>
+   <g transform="translate(-78,-82) scale(6.6)" fill="#fff" stroke="${NAVY}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></g></g>
+   ${sparkle(95,80,26*(.6+.4*S(t*TAU)))}${sparkle(420,70,20*(.6+.4*S(t*TAU+2)))}
+   ${T('Іске сәт!',256,410,104,{fill:'#fff',stroke:BLUE,sw:18})}`},
+ // 8 Assalamu alaikum
+ 'assalamu-alaikum':t=>{const w=1+.04*S(t*TAU*2);const r=3*S(t*TAU);
+   return `<g transform="translate(256,230) rotate(${r}) scale(${w}) translate(-256,-230)">${bubble(40,90,432,270,'url(#gB)','left')}
+   ${T('Ассаламу',256,180,84,{maxW:370,sw:14})}${T('алейкум!',256,275,84,{fill:'url(#gG)',maxW:370,sw:14})}</g>
+   ${sparkle(450,440,24*(.6+.4*S(t*TAU)))}`},
+ // 9 Amin
+ 'amin':t=>{const g=.5+.5*S(t*TAU);const tw=.6+.4*S(t*TAU*2);
+   return `<circle cx="256" cy="250" r="${190+8*g}" fill="#ffe28a" opacity="${.35+.25*g}"/>
+   <path d="M330 95 a95 95 0 1 0 60 170 a78 78 0 1 1 -60 -170Z" transform="translate(-40,-20)" fill="url(#gG)" stroke="${NAVY}" stroke-width="8" stroke-linejoin="round"/>
+   ${sparkle(400,95,34*tw)}${sparkle(130,140,18*(1.2-tw))}
+   ${T('Әмин!',256,370,150,{fill:'#fff',stroke:BLUE,sw:22,maxW:400})}`},
+ // 10 Rakhmet bauyrym
+ 'rakhmet-bauyrym':t=>{const q=(t*2)%1;const hs=1+.25*Math.max(0,S(q*TAU));
+   return `${bubble(36,70,440,260,'url(#gG)','right')}
+   ${T('Рахмет,',256,155,88,{fill:'#fff',sw:16,maxW:370})}${T('бауырым!',256,250,88,{fill:'#fff',stroke:BLUE,sw:16,maxW:370})}
+   <g transform="translate(110,420) scale(${hs}) rotate(-12)">${heart(0,0,1.35)}</g>${sparkle(440,440,22*(.6+.4*S(t*TAU)))}`},
+ // 11 Daiynmyn (check draws on)
+ 'daiynmyn':t=>{const d=ease(Math.min(1,t/.45));const pop=t<.45?1:1+.06*S((t-.45)/.55*TAU*2)*(1-(t-.45)/.55);
+   return `<g transform="translate(256,190) scale(${pop})"><circle r="140" fill="url(#gGr)" stroke="${NAVY}" stroke-width="8"/>
+   <path d="M-62 4 L-16 50 L68 -42" fill="none" stroke="${NAVY}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-d}"/>
+   <path d="M-62 4 L-16 50 L68 -42" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-d}"/></g>
+   ${T('Дайынмын!',256,410,100,{sw:18})}`},
+ // 12 Kele jatyrmyn (pin hops)
+ 'kele-jatyrmyn':t=>{const hop=Math.abs(S(t*TAU*2));const y=150-60*hop;const sq=1-.12*(1-hop)**6;
+   let lines='';for(let i=0;i<3;i++){const o=((t*2+i/3)%1);lines+=`<rect x="${40+o*-30}" y="${120+i*45}" width="${70-o*40}" height="14" rx="7" fill="${BLUE}" stroke="${NAVY}" stroke-width="4" opacity="${1-o}"/>`}
+   return `<ellipse cx="256" cy="262" rx="${70-25*hop}" ry="14" fill="${NAVY}" opacity=".35"/>
+   <g transform="translate(256,${y}) scale(${1/sq},${sq})"><path d="M0 110 C-30 70 -85 20 -85 -30 A85 85 0 0 1 85 -30 C85 20 30 70 0 110Z" fill="url(#gB)" stroke="${NAVY}" stroke-width="8" stroke-linejoin="round" transform="translate(0,-10)"/>
+   <circle cx="0" cy="-40" r="44" fill="#fff" stroke="${NAVY}" stroke-width="5"/>${img('mark_blue.png',-28,-70,56,56/(1098/1168))}</g>
+   ${T('Келе',256,345,90,{fill:'url(#gG)',sw:16})}${T('жатырмын!',256,435,90,{fill:'#fff',stroke:BLUE,sw:16,maxW:420})}`},
+};
+
+const IC={
+ megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+ xcirc:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+ calx:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m14 14-4 4"/><path d="m10 14 4 4"/>',
+ star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ buoy:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/>',
+ checksq:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+ book:'<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+ plus:'<circle cx="12" cy="12" r="10"/><path d="M12 7v10"/><path d="M7 12h10"/>',
+ hearthands:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/>',
+};
+const GR={blue:'url(#gB)',gold:'url(#gG)',green:'url(#gGr)',red:'url(#gR)',pink:'url(#gP)'};
+// generic: icon badge on top, 1-2 text lines below
+function G(icon,col,lines,{iconCol='#fff',r=118,cy=150,deco=true}={}){
+  let o=`<circle cx="256" cy="${cy}" r="${r}" fill="${GR[col]}" stroke="${NAVY}" stroke-width="8"/>`;
+  o+= icon==='tasbih'?tasbih(256,cy,r*.62):`<g transform="translate(${256-r*.55},${cy-r*.55}) scale(${r*1.1/24})" fill="none" stroke="${iconCol}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${IC[icon]}</g>`;
+  if(deco)o+=sparkle(256+r+28,cy-r+30,24)+sparkle(256-r-24,cy+r-36,16);
+  const n=lines.length, top= n===1?385:(n===2?345:318), gap=n===3?72:88;
+  lines.forEach((L,i)=>{o+=T(L[0],256,top+i*gap,L[1]||86,{fill:L[2]||'#fff',stroke:L[3]||NAVY,sw:16,maxW:460})});
+  return o;
+}
+function tasbih(cx,cy,R){let o='';const n=22;for(let i=0;i<n;i++){const a=-Math.PI/2+i*TAU/n+.25;o+=`<circle cx="${(cx+C(a)*R).toFixed(1)}" cy="${(cy+S(a)*R).toFixed(1)}" r="11" fill="url(#gG)" stroke="${NAVY}" stroke-width="3"/>`}
+  o+=`<path d="M${cx} ${cy+R} l-14 34 h28z" fill="url(#gG)" stroke="${NAVY}" stroke-width="4" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy+R}" r="13" fill="#fff" stroke="${NAVY}" stroke-width="4"/>`;
+  return o+`<text x="${cx}" y="${cy+4}" font-family="Amiri" font-weight="700" font-size="64" fill="#fff" text-anchor="middle" dominant-baseline="middle" stroke="${NAVY}" stroke-width="5" paint-order="stroke">ﷺ</text>`;}
+const GOLD='url(#gG)';
+Object.assign(ST,{
+ 'salauat-jarysy':t=>G('tasbih','blue',[['Салауат',96,GOLD],['жарысы',96,'#fff',BLUE]]),
+ 'sira-jarysy':t=>G('trophy','gold',[['Сира',104,'#fff',BLUE],['жарысы',96,GOLD]],{iconCol:'#fff'}),
+ 'qosylamyn':t=>G('userplus','green',[['Қосыламын!',100]]),
+ 'qoldaimyz':t=>G('hearthands','pink',[['Қолдаймыз!',100,'#fff',BLUE]]),
+ 'kim-kele-jatyr':t=>G('help','blue',[['Кім',96,GOLD],['келе жатыр?',88]]),
+ 'jinalaiyq':t=>G('users','blue',[['Жиналайық!',100,GOLD]]),
+ 'bara-almaimyn':t=>G('xcirc','red',[['Бара',96],['алмаймын',96,'#fff','#b3122e']]),
+ 'qatysa-almaimyn':t=>G('calx','red',[['Қатыса',96],['алмаймын',96,'#fff','#b3122e']]),
+ 'sattilik':t=>G('star','gold',[['Сәттілік!',108,'#fff',BLUE]]),
+ 'haldarynyz-qalai':t=>`${bubble(30,60,452,300,'url(#gB)','left')}${T('Халдарыңыз',256,160,80,{maxW:400,sw:14})}${T('қалай?',256,260,100,{fill:GOLD,sw:16,maxW:400})}${sparkle(455,440,26)}`,
+ 'shukir-jaqsy':t=>`${bubble(30,30,452,330,'url(#gGr)','right')}${T('Шүкір, жақсы!',256,110,76,{maxW:410,sw:14})}${T('Өздеріңіз',256,200,62,{fill:GOLD,sw:12,maxW:400})}${T('қалайсыздар?',256,275,62,{fill:GOLD,sw:12,maxW:400})}<g transform="translate(110,440) rotate(-12)">${heart(0,0,1.2)}</g>`,
+ 'hanymdar-men-myrzalar':t=>G('mic','gold',[['Ханымдар',84,'#fff',BLUE],['мен',58,GOLD],['мырзалар!',84,'#fff',BLUE]],{r:100,cy:125}),
+ 'habarlandyru':t=>`${burst(256,170,150,118,16,0,'url(#gG)')}<g transform="translate(${256-80},${170-80}) scale(${160/24})" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g stroke="${NAVY}" stroke-width="4.6">${IC.megaphone}</g>${IC.megaphone}</g>${T('Хабарландыру!',256,400,96,{fill:'#fff',stroke:'#c62a12',sw:18,maxW:470})}`,
+ 'komek-kerek':t=>G('buoy','red',[['Көмек',100],['керек!',100,GOLD]]),
+ 'tapsyrma-oryndaldy':t=>G('checksq','green',[['Тапсырма',90],['орындалды!',90,GOLD]]),
+ 'keshigip-jatyrmyn':t=>G('clock','gold',[['Кешігіп',96,'#fff',BLUE],['жатырмын',96,'#fff',BLUE]]),
+});
+
+delete ST['iske-sat'];
+window.IDS=Object.keys(ST);
+window.draw=(id,t)=>{document.getElementById('root').innerHTML=ST[id](t)};
+window.ready=Promise.all([document.fonts.load('900 40px Rubik','ҚҰӘҒҢӨҮІ'),document.fonts.load('800 40px Rubik','ҚҰӘ'),document.fonts.load('700 40px Amiri','ﷺ'),document.fonts.ready,
+  ...['mark.png','mark_blue.png','mark_navy.png','wordmark_navy.png'].map(s=>{const i=new Image();i.src=s;return i.decode()})]);
+</script>
+</body></html>
