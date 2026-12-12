@@ -249,6 +249,43 @@ Object.assign(ST,{
    ${soft(375,455)}`,
 });
 
+const soft2=(a,b,c1,c2,st)=>`${T('Тыныш',256,a,100,{font:'Nunito',w:900,fill:c1,stroke:st,sw:17,maxW:440})}${T('отырыңыз',256,b,84,{font:'Nunito',w:900,fill:c2,stroke:st,sw:15,maxW:440})}`;
+Object.assign(ST,{
+ 'tynysh-G-mysyq':t=>{const LV='#7d5aa6';return `
+   <path d="M150 150 L160 40 L230 100Z M362 150 L352 40 L282 100Z" fill="#f3e9ff" stroke="${LV}" stroke-width="7" stroke-linejoin="round"/>
+   <path d="M168 120 L172 70 L208 100Z M344 120 L340 70 L304 100Z" fill="#ffc2dc"/>
+   <ellipse cx="256" cy="190" rx="130" ry="108" fill="#f3e9ff" stroke="${LV}" stroke-width="7"/>
+   ${bow(256,86,.5,'#c9a7ff').replaceAll(RO,LV)}
+   <path d="M196 182 q15 -15 30 0 M286 182 q15 -15 30 0" fill="none" stroke="${LV}" stroke-width="7" stroke-linecap="round"/>
+   <ellipse cx="186" cy="214" rx="20" ry="11" fill="#ffb3cf" opacity=".9"/><ellipse cx="326" cy="214" rx="20" ry="11" fill="#ffb3cf" opacity=".9"/>
+   <path d="M249 206 l7 6 l7 -6z" fill="#ff8fb8" stroke="${LV}" stroke-width="3"/><path d="M256 212 v6 M256 218 q-9 8 -17 1 M256 218 q9 8 17 1" fill="none" stroke="${LV}" stroke-width="4" stroke-linecap="round"/>
+   <path d="M122 200 h-50 M124 218 h-46 M390 200 h50 M388 218 h46" stroke="${LV}" stroke-width="4" stroke-linecap="round"/>
+   ${soft2(372,452,'#e5d4ff','#fff',LV)}`},
+ 'tynysh-H-shai':t=>{const BRW='#9a5b3f';return `
+   <path d="M215 70 q-22 -22 0 -44 M256 76 q-22 -24 0 -50 M297 70 q-22 -22 0 -44" fill="none" stroke="#ffb3cf" stroke-width="9" stroke-linecap="round"/>
+   <path d="M360 140 q60 0 55 50 q-5 45 -70 45" fill="none" stroke="${BRW}" stroke-width="22" stroke-linecap="round"/><path d="M360 140 q60 0 55 50 q-5 45 -70 45" fill="none" stroke="#fff4ea" stroke-width="10" stroke-linecap="round"/>
+   <path d="M130 110 H382 C382 210 340 270 256 270 C172 270 130 210 130 110Z" fill="#fff4ea" stroke="${BRW}" stroke-width="7" stroke-linejoin="round"/>
+   <ellipse cx="256" cy="110" rx="126" ry="18" fill="#e9b48f" stroke="${BRW}" stroke-width="6"/>
+   ${heart(256,190,.75,'#ffb3cf',BRW)}${flower(165,165,10,'#ffd6e7')}${flower(348,200,9,'#e5d4ff')}
+   <ellipse cx="256" cy="282" rx="160" ry="20" fill="#ffd6e7" stroke="${BRW}" stroke-width="6"/>
+   ${soft2(372,452,'#ffd9b8','#fff',BRW)}`},
+ 'tynysh-I-jurek':t=>{let pearls='';for(let i=0;i<26;i++){const a=i/26*TAU;const x=256+16*Math.pow(S(a),3)*14.5, y=230-(13*C(a)-5*C(2*a)-2*C(3*a)-C(4*a))*14.5;pearls+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#fff" stroke="${RO}" stroke-width="3"/>`}
+   return `<g transform="translate(0,62)"><path transform="translate(256,232) scale(4.1)" d="M0 30 C-60 -10 -40 -70 0 -40 C40 -70 60 -10 0 30Z" fill="url(#gPinkS)" stroke="${RO}" stroke-width="1.6" stroke-linejoin="round"/>
+   <path transform="translate(256,228) scale(3.55)" d="M0 30 C-60 -10 -40 -70 0 -40 C40 -70 60 -10 0 30Z" fill="none" stroke="#fff" stroke-width="1.7" stroke-dasharray="3 3" stroke-linecap="round"/>${bow(256,62,.6)}
+   ${T('Тыныш',256,195,92,{font:'Nunito',w:900,fill:'#fff',stroke:RO,sw:16,maxW:330})}${T('отырыңыз',256,280,66,{font:'Nunito',w:900,fill:'#fff',stroke:RO,sw:13,maxW:290})}
+   ${flower(70,60,14)}${flower(450,330,13,'#e5d4ff')}${sparkle(445,40,16,1,'#fff1a8')}</g>`},
+ 'tynysh-J-kitap':t=>`<path d="M256 30 C168 30 140 100 142 160 C144 200 128 222 120 240 H392 C384 222 368 200 370 160 C372 100 344 30 256 30Z" fill="url(#gLav)" stroke="${'#7d5aa6'}" stroke-width="7" stroke-linejoin="round"/>
+   <ellipse cx="256" cy="148" rx="68" ry="72" fill="#ffe3d1" stroke="#7d5aa6" stroke-width="6"/>
+   <path d="M218 150 q12 10 24 0 M270 150 q12 10 24 0" fill="none" stroke="#7d5aa6" stroke-width="6" stroke-linecap="round"/>
+   <ellipse cx="212" cy="172" rx="14" ry="8" fill="#ff9fbf" opacity=".8"/><ellipse cx="300" cy="172" rx="14" ry="8" fill="#ff9fbf" opacity=".8"/>
+   <path d="M246 186 q10 7 20 0" fill="none" stroke="#7d5aa6" stroke-width="5" stroke-linecap="round"/>
+   <path d="M150 300 C150 240 190 222 256 222 C322 222 362 240 362 300Z" fill="url(#gLav)" stroke="#7d5aa6" stroke-width="7" stroke-linejoin="round"/>
+   <g stroke="#7d5aa6" stroke-width="6" stroke-linejoin="round"><path d="M256 250 C226 236 190 236 168 244 V300 C190 292 226 292 256 306Z" fill="#fff"/><path d="M256 250 C286 236 322 236 344 244 V300 C322 292 286 292 256 306Z" fill="#fff"/></g>
+   <path d="M186 258 h46 M186 274 h46 M280 258 h46 M280 274 h46" stroke="#c9b6e8" stroke-width="4" stroke-linecap="round"/>
+   ${flower(330,70,14,'#fff','#ffd36b')}${flower(70,150,12)}${flower(445,200,11,'#ffd6e7')}
+   ${soft2(375,455,'#e5d4ff','#fff','#7d5aa6')}`,
+});
+
 delete ST['iske-sat'];
 window.IDS=Object.keys(ST);
 window.draw=(id,t)=>{document.getElementById('root').innerHTML=ST[id](t)};
