@@ -1,9 +1,11 @@
 import numpy as np, wave, sys
-SR = 48000; DUR = 33.2
+SR = 48000; DUR = 36.3
+VK=[0,2.45,5.45,8.8,13.15,18.35,23.05,27.85,33.2]; RK=[0,3.0,6.75,12.5,16.9,23.15,27.0,31.8,36.3]
 N = int(SR * DUR); L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(7)
 
 def add(sig, t, gain=1.0, pan=0.0):
+    t = float(np.interp(t, VK, RK))
     i = int(t * SR); j = min(N, i + len(sig))
     if i >= N: return
     s = sig[:j - i] * gain
@@ -114,7 +116,7 @@ sparkle(29.5, 1.5, .1, 5); riser(31.7, 1.0, .12)
 
 # ---- master: soft clip + fade out
 mix = np.stack([L, R], 1)
-fade = np.ones(N); fs = int(32.6 * SR); fade[fs:] = np.linspace(1, 0, N - fs)
+fade = np.ones(N); fs = int(35.4 * SR); fade[fs:] = np.linspace(1, 0, N - fs)
 mix *= fade[:, None]
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 mix *= .89 / np.abs(mix).max()

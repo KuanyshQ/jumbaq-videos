@@ -199,7 +199,7 @@ const CUTS=[2.45,5.45,13.15,18.35,23.05,27.85]; // transition moments
 for(let i=0;i<7;i++){const d=document.createElement('div');d.appendChild(document.createElement('i'));$('bars').appendChild(d)}
 
 // clips
-const CLIPS=[{n:42,cap:'ОЙЫН',sub:'сира тақтасы'},{n:42,cap:'ҚАДАМ',sub:'әр жүріс — жаңа бет'},{n:42,cap:'СҰРАҚ',sub:'біліміңді сына'},{n:42,cap:'БӘСЕКЕ',sub:'команда рухы'},{n:42,cap:'ДОСТЫҚ',sub:'еріктілер бірге'},{n:42,cap:'БІЛІМ',sub:'сира — өмір мектебі'},{n:42,cap:'ЖҮЛДЕ',sub:'жеңімпаздарға сыйлық'}];
+const CLIPS=[{n:63,cap:'ОЙЫН',sub:'сира тақтасы'},{n:63,cap:'ҚАДАМ',sub:'әр жүріс — жаңа бет'},{n:63,cap:'БІЛІМ',sub:'сира — өмір мектебі'},{n:63,cap:'СҰРАҚ',sub:'біліміңді сына'},{n:63,cap:'БӘСЕКЕ',sub:'команда рухы'},{n:63,cap:'ДОСТЫҚ',sub:'еріктілер бірге'},{n:63,cap:'ЖҮЛДЕ',sub:'жеңімпаздарға сыйлық'}];
 const CLIPD=1.1, M0=5.5;
 const imgs=CLIPS.map((c,i)=>{const a=[];for(let k=1;k<=c.n;k++){const im=new Image();im.src=`clips/${i}/${String(k).padStart(3,'0')}.jpg`;a.push(im)}return a});
 window.ready=Promise.all([document.fonts.ready,...imgs.flat().map(im=>im.decode().catch(()=>{})),...[...document.images].map(im=>im.decode().catch(()=>{}))]);
@@ -308,7 +308,7 @@ function render(t){
   if(t>=S.s3[0]&&t<S.s3[1]){
     vc.style.opacity=1;
     const tm=Math.max(0,t-M0);let ci=Math.min(6,Math.floor(tm/CLIPD));const lt=tm-ci*CLIPD;
-    const fr=imgs[ci][Math.min(41,Math.floor(lt*FPS))];
+    const fr=imgs[ci][Math.min(62,Math.floor(lt*FPS*(window.WARPK||1)))];
     const z=1.06+.10*(lt/CLIPD)+(lt<.15?(.15-lt)*1.2:0);
     const pan=(ci%2?1:-1)*30*(lt/CLIPD-.5);
     vid.fillStyle='#000';vid.fillRect(0,0,W,H);
@@ -375,6 +375,8 @@ function render(t){
     const fo=p(t7,4.9,5.4);$('stage').style.filter=`brightness(${1-fo})`;
   } else $('stage').style.filter='none';
 }
+window.WARP_V=[0,2.45,5.45,8.8,13.15,18.35,23.05,27.85,33.2];
+window.WARP_R=[0,3.0,6.75,12.5,16.9,23.15,27.0,31.8,36.3];
 window.render=render;window.DUR=DUR;
 </script>
 </body>
