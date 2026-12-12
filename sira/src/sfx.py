@@ -75,8 +75,10 @@ riser(0.0, 0.6, .25); sparkle(0.2, .6, .12, 1)
 for i, tt in enumerate([.25, .47, .69, .91]): pop(tt + .08, .3, 700 + 150 * i, (-1) ** i * .3)
 riser(1.6, .85, .35); whoosh(2.45, .7)
 # ---- S2 dice
-for k, x in enumerate([1 / 2.75, 2 / 2.75, 2.5 / 2.75, 2.625 / 2.75]):
-    clack(2.4 + x, .7 * (.75 ** k), .1); clack(2.4 + x + .012, .35 * (.75 ** k), -.2)
+add(sweep_noise(.9, 300, 7000), 2.4, .35)  # star spin-in whoosh
+for k, x in enumerate([1 / 2.75, 2 / 2.75, 2.5 / 2.75]):
+    thump(2.4 + x, .5 * (.6 ** k)); pop(2.4 + x, .25 * (.6 ** k), 1200 + 300 * k)
+sparkle(2.9, .6, .12, 9)
 impact(3.42, 1.0, 48); sparkle(3.42, .9, .15, 2)
 for i in range(11): tick(2.4 + 1.25 + i * .045 + .25, .35, -.6 + i * .12)
 pop(4.35, .3, 1100); whoosh(5.45, .7)
