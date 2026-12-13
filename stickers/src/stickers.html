@@ -39,6 +39,15 @@
   <filter id="wc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="40"/><feGaussianBlur stdDeviation="3"/></filter>
   <filter id="wc2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="28"/><feGaussianBlur stdDeviation="2.2"/></filter>
   <filter id="brush" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".05 .4" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="22"/><feGaussianBlur stdDeviation="1"/></filter>
+  <radialGradient id="gIris" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#7fd3ff"/><stop offset=".5" stop-color="#3b6fdb"/><stop offset="1" stop-color="#1d2a6b"/></radialGradient>
+  <radialGradient id="gSkin" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#fff1e6"/><stop offset=".7" stop-color="#ffd9c0"/><stop offset="1" stop-color="#f2b493"/></radialGradient>
+  <radialGradient id="g3dB" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".55" stop-color="#2f7fe0"/><stop offset="1" stop-color="#16489e"/></radialGradient>
+  <radialGradient id="g3dHood" cx=".4" cy=".2" r=".9"><stop offset="0" stop-color="#6fb8ff"/><stop offset="1" stop-color="#1c4fa8"/></radialGradient>
+  <radialGradient id="gCap" cx=".4" cy=".2" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8ea"/></radialGradient>
+  <radialGradient id="g3dHij" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fbe3ff"/><stop offset=".6" stop-color="#d9a8f0"/><stop offset="1" stop-color="#a874d0"/></radialGradient>
+  <radialGradient id="g3dHeart" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffc2d6"/><stop offset=".6" stop-color="#ff6f9c"/><stop offset="1" stop-color="#d63f74"/></radialGradient>
+  <linearGradient id="g3dTxtB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e2ff"/><stop offset=".5" stop-color="#4fa3f5"/><stop offset="1" stop-color="#1f62c9"/></linearGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
   <linearGradient id="gGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7a0"/><stop offset="1" stop-color="#17a85a"/></linearGradient>
   <filter id="neon" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <path id="ring" d="M256,256 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
@@ -480,6 +489,64 @@ Object.assign(ST,{
  'qq-U-altyndaq':t=>`<g filter="url(#wc2)"><circle cx="256" cy="210" r="175" fill="#f3e2c7" opacity=".9"/><circle cx="200" cy="170" r="90" fill="#e9cfa8" opacity=".6"/><circle cx="320" cy="270" r="80" fill="#f6e9d6" opacity=".7"/></g>
    <circle cx="256" cy="160" r="82" fill="none" stroke="url(#gG)" stroke-width="5"/>${M(211,112,90,'url(#gG)')}
    ${SCR('Құранға','қызмет',320,405,'#9a6a1e','url(#gG)')}${sparkle(410,90,18,1,'#ffd56a').replaceAll(NAVY,'#b8862b')}${sparkle(100,330,12,1,'#ffd56a').replaceAll(NAVY,'#b8862b')}`,
+});
+
+// ---------- anime / 3D-look helpers ----------
+function eye(x,y,s,iris='#3b5bdb',flip=1){return `<g transform="translate(${x},${y}) scale(${s*flip},${s})">
+  <ellipse cx="0" cy="0" rx="22" ry="29" fill="#fff"/>
+  <ellipse cx="0" cy="4" rx="19" ry="25" fill="url(#gIris)"/>
+  <ellipse cx="0" cy="8" rx="10" ry="13" fill="#141033"/>
+  <circle cx="-7" cy="-7" r="8" fill="#fff"/><circle cx="7" cy="14" r="3.5" fill="#fff" opacity=".9"/>
+  <path d="M-21 -20 Q0 -36 21 -20" fill="none" stroke="#1d1433" stroke-width="5" stroke-linecap="round"/>
+  <path d="M19 -21 l8 -6 M14 -26 l5 -8" stroke="#1d1433" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M-18 -50 Q0 -60 18 -52" fill="none" stroke="#3a2418" stroke-width="5" stroke-linecap="round"/></g>`}
+const blushS=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="20" ry="12" fill="#ff8fa8" opacity=".55" filter="url(#soft)"/>`;
+function badge3d(cx,cy,r){return `<ellipse cx="${cx}" cy="${cy+r*.12}" rx="${r}" ry="${r}" fill="#0d3a80"/>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#g3dB)" stroke="${NAVY}" stroke-width="6"/>
+  <circle cx="${cx}" cy="${cy}" r="${r*.84}" fill="none" stroke="#ffd56a" stroke-width="${r*.06}"/>
+  <g opacity=".35">${M(cx-r*.5+3,cy-r*.53+5,r,'#062a66')}</g>${M(cx-r*.5,cy-r*.53,r,'#fff')}
+  <ellipse cx="${cx-r*.35}" cy="${cy-r*.5}" rx="${r*.38}" ry="${r*.16}" transform="rotate(-30 ${cx-r*.35} ${cy-r*.5})" fill="#fff" opacity=".55"/>`}
+function T3(str,x,y,size,{top='url(#gG)',side='#b8620a',maxW=440,depth=9}={}){let o='';for(let d=depth;d>0;d--)o+=T(str,x,y+d,size,{fill:side,stroke:NAVY,sw:d===depth?14:0,maxW});
+  return o+T(str,x,y,size,{fill:top,stroke:NAVY,sw:0,maxW})+`<g opacity=".5">${T(str,x,y-2,size,{fill:'none',stroke:'#fff',sw:2,maxW})}</g>`}
+const skin='url(#gSkin)';
+Object.assign(ST,{
+ 'anime-A-ul':t=>`<g transform="translate(256,22) scale(.8) translate(-256,0)">
+   <path d="M150 400 C150 300 196 262 256 262 C316 262 362 300 362 400Z" fill="url(#g3dHood)" stroke="${NAVY}" stroke-width="6"/>
+   <circle cx="256" cy="160" r="104" fill="${skin}" stroke="#7a4a3a" stroke-width="5"/>
+   <circle cx="150" cy="172" r="18" fill="${skin}" stroke="#7a4a3a" stroke-width="5"/><circle cx="362" cy="172" r="18" fill="${skin}" stroke="#7a4a3a" stroke-width="5"/>
+   <path d="M156 120 C160 60 210 40 256 40 C302 40 352 60 356 120 C330 104 300 98 256 98 C212 98 182 104 156 120Z" fill="url(#gCap)" stroke="${NAVY}" stroke-width="5"/>
+   <path d="M168 108 C200 96 312 96 344 108" fill="none" stroke="#ffc94a" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/>
+   <path d="M160 122 C170 112 182 110 190 126 C196 112 204 110 212 120" fill="#2b1d16"/><path d="M352 122 C342 112 330 110 322 126 C316 112 308 110 300 120" fill="#2b1d16"/>
+   ${eye(215,170,1)}${eye(297,170,1,'',-1)}${blushS(195,212)}${blushS(317,212)}
+   <path d="M238 214 Q256 238 274 214 Z" fill="#c2414f" stroke="#7a2a33" stroke-width="4" stroke-linejoin="round"/><path d="M246 224 q10 6 20 0" fill="#ff8fa0"/>
+   ${badge3d(256,330,72)}
+   <circle cx="186" cy="334" r="20" fill="${skin}" stroke="#7a4a3a" stroke-width="4"/><circle cx="326" cy="334" r="20" fill="${skin}" stroke="#7a4a3a" stroke-width="4"/>
+   </g>${T3('Құранға',256,388,74)}${T3('қызмет',256,462,74)}`,
+ 'anime-B-qyz':t=>`<g transform="translate(256,22) scale(.8) translate(-256,0)">
+   <path d="M256 32 C160 32 128 104 130 170 C132 230 110 280 100 400 H412 C402 280 380 230 382 170 C384 104 352 32 256 32Z" fill="url(#g3dHij)" stroke="#7a3f86" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M182 64 C160 84 150 112 150 140" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+   <ellipse cx="256" cy="172" rx="88" ry="94" fill="${skin}" stroke="#7a4a3a" stroke-width="5"/>
+   <path d="M170 150 C178 96 220 80 256 80 C292 80 334 96 342 150 C320 128 290 120 256 120 C222 120 192 128 170 150Z" fill="url(#g3dHij)" stroke="#7a3f86" stroke-width="5"/>
+   ${eye(219,180,.95,'',1)}${eye(293,180,.95,'',-1)}${blushS(200,220)}${blushS(312,220)}
+   <path d="M244 222 Q256 236 268 222" fill="none" stroke="#9a3a4a" stroke-width="5" stroke-linecap="round"/>
+   <g transform="translate(256,322)"><path transform="scale(1.6)" d="M0 30 C-60 -10 -40 -70 0 -40 C40 -70 60 -10 0 30Z" fill="url(#g3dHeart)" stroke="#a8285a" stroke-width="3.5"/>
+   <ellipse cx="-38" cy="-52" rx="22" ry="10" transform="rotate(-30 -38 -52)" fill="#fff" opacity=".6"/>${M(-38,-55,76,'#fff')}</g>
+   <circle cx="168" cy="330" r="20" fill="${skin}" stroke="#7a4a3a" stroke-width="4"/><circle cx="344" cy="330" r="20" fill="${skin}" stroke="#7a4a3a" stroke-width="4"/>
+   ${flower(380,70,13,'#fff','#ffd36b')}
+   </g>${T3('Құранға',256,388,74,{top:'url(#gPinkS)',side:'#b0527d'})}${T3('қызмет',256,462,74,{top:'url(#gPinkS)',side:'#b0527d'})}`,
+ 'anime-C-maskot':t=>{let d='';for(let i=0;i<16;i++){const a=Math.PI/8+i*Math.PI/8,rr=i%2?118:150;d+=(i?'L':'M')+(256+C(a)*rr).toFixed(1)+' '+(185+S(a)*rr).toFixed(1)}
+   return `<g transform="translate(256,10) scale(.8) translate(-256,0)"><ellipse cx="256" cy="372" rx="110" ry="16" fill="#0b2a55" opacity=".25" filter="url(#soft)"/>
+   <path d="${d}Z" fill="#0d3a80" stroke="#0d3a80" stroke-width="40" stroke-linejoin="round" transform="translate(0,10)"/>
+   <path d="${d}Z" fill="url(#g3dB)" stroke="url(#g3dB)" stroke-width="34" stroke-linejoin="round"/><path d="${d}Z" fill="none" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round" transform="translate(256,185) scale(1.11) translate(-256,-185)"/>
+   <ellipse cx="200" cy="90" rx="50" ry="20" transform="rotate(-25 200 90)" fill="#fff" opacity=".45"/>
+   <path d="M100 210 C60 190 50 150 70 130" fill="none" stroke="${NAVY}" stroke-width="26" stroke-linecap="round"/><path d="M100 210 C60 190 50 150 70 130" fill="none" stroke="#4a9bf0" stroke-width="16" stroke-linecap="round"/><circle cx="70" cy="128" r="18" fill="#4a9bf0" stroke="${NAVY}" stroke-width="5"/>
+   ${eye(215,175,1.05)}${eye(297,175,1.05,'',-1)}${blushS(190,222)}${blushS(322,222)}
+   <path d="M232 220 Q256 250 280 220 Z" fill="#c2414f" stroke="#5a1a23" stroke-width="4" stroke-linejoin="round"/>
+   <circle cx="256" cy="285" r="34" fill="#fff" stroke="${NAVY}" stroke-width="4"/>${M(234,262,44,'url(#gB)')}
+   </g>${T3('Құранға',256,385,74)}${T3('қызмет',256,460,74)}${sparkle(440,70,22)}${sparkle(455,280,14)}`},
+ 'anime-D-3dlogo':t=>`<ellipse cx="256" cy="300" rx="130" ry="18" fill="#0b2a55" opacity=".25" filter="url(#soft)"/>
+   ${badge3d(256,165,125)}${sparkle(90,80,24)}${sparkle(430,240,18)}${sparkle(420,60,14)}
+   ${T3('Құранға',256,365,92,{top:'url(#g3dTxtB)',side:'#123f86'})}${T3('қызмет',256,452,92)}`,
 });
 
 delete ST['iske-sat'];
