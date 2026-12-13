@@ -1,6 +1,6 @@
 const fs=require('fs');const {chromium}=require('playwright');
 const logo=fs.readFileSync('logo_inner.svg','utf8');
-const tpl=fs.readFileSync('cert3.html','utf8');
+const tpl=fs.readFileSync('cert4.html','utf8');
 const places={1:'I-ОРЫНМЕН',2:'II-ОРЫНМЕН',3:'III-ОРЫНМЕН'};
 const scale=+(process.argv[2]||1)*3508/1123/3.125;
 (async()=>{
