@@ -4,8 +4,8 @@ const ctx={Math,console};vm.createContext(ctx);vm.runInContext(fs.readFileSync('
 const {qoshqar,rosette,curlPath}=ctx;
 // corner piece, corner at (0,0), growing to +x,+y (SVG y down)
 let g='';
-g+=`<g transform="translate(46,46) rotate(-45)">${qoshqar(48,0.05)}</g>`;
-g+=`<g transform="translate(46,46)">${rosette(30)}</g>`;
+g+=`<g transform="translate(46,46) rotate(-45)">${qoshqar(48,0.22)}</g>`;
+g+=`<circle cx="46" cy="46" r="0.01"/>`;
 // scrolling horns along the top edge and left edge
 const run=(horiz)=>{let s='';const n=4;
   for(let i=0;i<n;i++){const d=118+i*44, sc=20-i*3.2;
