@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../node_modules/@fontsource/cormorant-garamond/600.css">
 <link rel="stylesheet" href="../node_modules/@fontsource/press-start-2p/400.css">
 <link rel="stylesheet" href="../node_modules/@fontsource/pangolin/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/comfortaa/700.css">
 </head><body>
 <svg id="sv" width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs>
@@ -48,6 +49,8 @@
   <radialGradient id="g3dHeart" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffc2d6"/><stop offset=".6" stop-color="#ff6f9c"/><stop offset="1" stop-color="#d63f74"/></radialGradient>
   <linearGradient id="g3dTxtB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e2ff"/><stop offset=".5" stop-color="#4fa3f5"/><stop offset="1" stop-color="#1f62c9"/></linearGradient>
   <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  <radialGradient id="gRed" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e2533a"/><stop offset="1" stop-color="#9c2414"/></radialGradient>
+  <filter id="ps" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".35"/></filter>
   <linearGradient id="gGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7a0"/><stop offset="1" stop-color="#17a85a"/></linearGradient>
   <filter id="neon" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <path id="ring" d="M256,256 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
@@ -549,10 +552,47 @@ Object.assign(ST,{
    ${T3('Құранға',256,365,92,{top:'url(#g3dTxtB)',side:'#123f86'})}${T3('қызмет',256,452,92)}`,
 });
 
+Object.assign(ST,{
+ 'st-A-sызыq':t=>{const N2='#1b3a6b';return `<rect x="40" y="70" width="432" height="372" rx="40" fill="#fff" stroke="${N2}" stroke-width="5"/>
+   <rect x="56" y="86" width="400" height="340" rx="28" fill="none" stroke="${N2}" stroke-width="2"/>
+   <circle cx="256" cy="185" r="70" fill="none" stroke="${N2}" stroke-width="3"/>${M(216,140,80,N2)}
+   <path d="M120 185 H170 M342 185 H392" stroke="${N2}" stroke-width="2"/><circle cx="116" cy="185" r="4" fill="${N2}"/><circle cx="396" cy="185" r="4" fill="${N2}"/>
+   ${T('ҚҰРАНҒА ҚЫЗМЕТ',256,315,46,{font:'Comfortaa',w:700,fill:N2,stroke:'#fff',sw:0,maxW:340})}
+   <path d="M170 350 H342" stroke="#e0a83a" stroke-width="3"/>${T('еріктілері',256,385,30,{font:'Comfortaa',w:700,fill:'#e0a83a',stroke:'#fff',sw:0,maxW:300})}`},
+ 'st-B-glass':t=>`<g filter="url(#soft)"><circle cx="160" cy="160" r="90" fill="#7b5cff"/><circle cx="360" cy="170" r="85" fill="#ff5ca8"/><circle cx="256" cy="360" r="90" fill="#ffb347"/></g>
+   <rect x="66" y="96" width="380" height="320" rx="44" fill="#fff" fill-opacity=".6" stroke="#fff" stroke-width="4"/>
+   <rect x="66" y="96" width="380" height="100" rx="44" fill="#fff" fill-opacity=".3"/>
+   ${M(216,120,80,'#5b3cc4')}
+   ${T('Құранға',256,280,62,{fill:'#3a1f8c',stroke:'#fff',sw:0,maxW:320})}${T('қызмет',256,350,62,{fill:'#d93d86',stroke:'#fff',sw:0,maxW:320})}`,
+ 'st-C-shanyraq':t=>{let lat='';for(const k of [-1,1])for(let i=-2;i<=2;i++){lat+=`<path d="M${256+i*28-60*k} ${110} Q256 ${190} ${256+i*28+60*k} 270" fill="none" stroke="#ffd56a" stroke-width="5"/>`}
+   let o='';for(let i=0;i<8;i++){const a=i*TAU/8;o+=`<line x1="${256+C(a)*70}" y1="${190+S(a)*70}" x2="${256+C(a)*150}" y2="${190+S(a)*150}" stroke="#8a2b1d" stroke-width="10" stroke-linecap="round"/>`}
+   return `<circle cx="256" cy="190" r="168" fill="url(#gRed)" stroke="#5a1a10" stroke-width="8"/>${o}
+   <circle cx="256" cy="190" r="150" fill="none" stroke="#ffd56a" stroke-width="4" stroke-dasharray="14 8"/>
+   <circle cx="256" cy="190" r="72" fill="#fff4e0" stroke="#5a1a10" stroke-width="7"/>${M(221,150,70,'#b8321f')}
+   ${curl(256,360,.55,90,1,'url(#gG)','#5a1a10')}${curl(256,360,.55,90,-1,'url(#gG)','#5a1a10')}
+   <path d="M40 380 H472 L452 420 L472 460 H40 L60 420Z" fill="#b8321f" stroke="#5a1a10" stroke-width="7" stroke-linejoin="round"/>
+   ${T('ҚҰРАНҒА ҚЫЗМЕТ',256,422,54,{fill:'#ffd56a',stroke:'#5a1a10',sw:8,maxW:360})}`},
+ 'st-D-luks':t=>{let g='';for(let i=0;i<8;i++){const a=i*TAU/8+TAU/16;g+=`<line x1="256" y1="200" x2="${256+C(a)*175}" y2="${200+S(a)*175}" stroke="#c9a24a" stroke-width="1.5" opacity=".6"/>`}
+   return `${star8(256,200,190,Math.PI/8,'#0b1f3f','#c9a24a',6)}${star8(256,200,160,Math.PI/8,'none','#c9a24a',2)}${g}
+   <circle cx="256" cy="200" r="92" fill="#0b1f3f" stroke="#c9a24a" stroke-width="3"/>${M(211,152,90,'url(#gG)')}
+   <rect x="70" y="390" width="372" height="80" rx="8" fill="#0b1f3f" stroke="#c9a24a" stroke-width="4"/>
+   ${T('Құранға қызмет',256,428,60,{font:'Cormorant Garamond',w:600,fill:'url(#gG)',stroke:'#0b1f3f',sw:0,maxW:330})}`},
+ 'st-E-qagazqima':t=>{const L=(r,c,dy)=>`<path transform="translate(256,${200+dy}) scale(${r})" d="M0 -100 C55 -100 100 -60 100 -5 C100 55 60 100 0 100 C-60 100 -100 55 -100 -5 C-100 -60 -55 -100 0 -100Z" fill="${c}" filter="url(#ps)"/>`;
+   return `${L(2.0,'#0e6e75',0)}${L(1.7,'#159a8c',4)}${L(1.4,'#3cc0a6',8)}${L(1.1,'#8fe3cc',12)}${L(.8,'#fff',16)}${M(219,175,74,'#0e6e75')}
+   <path d="M60 400 H452 V470 H60Z" fill="#fff" filter="url(#ps)"/>${T('Құранға қызмет',256,437,62,{fill:'#0e6e75',stroke:'#fff',sw:0,maxW:360})}`},
+ 'st-F-marka':t=>{let holes='';for(let i=0;i<=16;i++){holes+=`<circle cx="${60+i*24.5}" cy="60" r="9"/><circle cx="${60+i*24.5}" cy="452" r="9"/>`}for(let i=0;i<=16;i++){holes+=`<circle cx="60" cy="${60+i*24.5}" r="9"/><circle cx="452" cy="${60+i*24.5}" r="9"/>`}
+   return `<mask id="perf"><rect width="512" height="512" fill="#fff"/><g fill="#000">${holes}</g></mask>
+   <rect x="60" y="60" width="392" height="392" fill="#fff8e8" mask="url(#perf)"/>
+   <rect x="86" y="86" width="340" height="340" fill="#2a6fdb"/><rect x="96" y="96" width="320" height="320" fill="none" stroke="#fff8e8" stroke-width="3"/>
+   <circle cx="256" cy="210" r="80" fill="#fff8e8" opacity=".15"/>${M(206,155,100,'#fff8e8')}
+   ${T('ҚҰРАНҒА ҚЫЗМЕТ',256,340,40,{fill:'#fff8e8',stroke:'#2a6fdb',sw:0,maxW:290})}${T('ҚАРАҒАНДЫ · 2026',256,385,24,{fill:'#ffd56a',stroke:'#2a6fdb',sw:0,maxW:260})}
+   <g fill="none" stroke="#1b2f5e" stroke-width="4" opacity=".55"><circle cx="400" cy="110" r="52"/><path d="M300 100 q20 -10 40 0 t40 0 t40 0 M300 120 q20 -10 40 0 t40 0 t40 0"/></g>`},
+});
+
 delete ST['iske-sat'];
 window.IDS=Object.keys(ST);
 window.draw=(id,t)=>{document.getElementById('root').innerHTML=ST[id](t)};
-window.ready=Promise.all([document.fonts.load('900 40px Rubik','ҚҰӘҒҢӨҮІ'),document.fonts.load('800 40px Rubik','ҚҰӘ'),document.fonts.load('700 40px Amiri','ﷺ'),...[['400','Bad Script'],['400','Pacifico'],['400','Lobster'],['700','Caveat'],['italic 600','Cormorant Garamond'],['600','Cormorant Garamond'],['400','Press Start 2P'],['400','Pangolin']].map(([w,f])=>document.fonts.load(`${w} 40px "${f}"`,'Тыныш отырыңыз ҚҰӘ')),document.fonts.ready,
+window.ready=Promise.all([document.fonts.load('900 40px Rubik','ҚҰӘҒҢӨҮІ'),document.fonts.load('800 40px Rubik','ҚҰӘ'),document.fonts.load('700 40px Amiri','ﷺ'),...[['400','Bad Script'],['400','Pacifico'],['400','Lobster'],['700','Caveat'],['italic 600','Cormorant Garamond'],['600','Cormorant Garamond'],['400','Press Start 2P'],['400','Pangolin'],['700','Comfortaa']].map(([w,f])=>document.fonts.load(`${w} 40px "${f}"`,'Тыныш отырыңыз ҚҰӘ')),document.fonts.ready,
   ...['mark.png','mark_blue.png','mark_navy.png','wordmark_navy.png'].map(s=>{const i=new Image();i.src=s;return i.decode()})]);
 </script>
 </body></html>
