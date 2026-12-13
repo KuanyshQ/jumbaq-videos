@@ -1,53 +1,5 @@
-<!DOCTYPE html>
-<html lang="kk">
-<head>
-<meta charset="utf-8">
-<title>QQ FEST сертификат</title>
-<link rel="stylesheet" href="node_modules/@fontsource/montserrat/500.css">
-<link rel="stylesheet" href="node_modules/@fontsource/montserrat/600.css">
-<link rel="stylesheet" href="node_modules/@fontsource/montserrat/700.css">
-<link rel="stylesheet" href="node_modules/@fontsource/montserrat/800.css">
-<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/600-italic.css">
-<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/600.css">
-<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/700.css">
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  html,body{width:1123px;height:794px;overflow:hidden;background:#fff}
-  .page{position:relative;width:1123px;height:794px;overflow:hidden;background:#fbfaf6;
-        font-family:'Montserrat',sans-serif;color:#0f2f5c}
-  svg.full{position:absolute;left:0;top:0;width:1123px;height:794px;overflow:visible}
-  canvas#flag{position:absolute;left:46px;top:40px;width:270px;height:220px}
-  .logo{position:absolute;left:50%;top:50px;transform:translateX(-50%);width:66px;color:#123a73}
-  .title{position:absolute;left:0;right:0;top:160px;text-align:center;font-family:'Cormorant Garamond',serif;
-         font-weight:700;font-size:56px;letter-spacing:13px;padding-left:13px;line-height:1;color:#10305e}
-  .body{position:absolute;left:50%;top:246px;width:680px;transform:translateX(-50%);text-align:center;
-        font-size:15.4px;line-height:1.62;font-weight:500;color:#1a3358}
-  .body b{font-weight:700;color:#1b5fa6}
-  .team{position:absolute;left:50%;top:462px;transform:translateX(-50%);white-space:nowrap;
-        font-size:21px;font-weight:600;color:#10305e;display:flex;align-items:flex-end;gap:12px}
-  .team .line{display:inline-block;width:270px;height:1.6px;margin-bottom:6px;
-        background:linear-gradient(90deg,rgba(16,48,94,0),#10305e 10%,#10305e 90%,rgba(16,48,94,0))}
-  .wish{position:absolute;left:50%;top:522px;width:720px;transform:translateX(-50%);text-align:center;
-        font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:24px;line-height:1.36;color:#173f78}
-  .footer{position:absolute;left:0;right:0;top:652px;text-align:center}
-  .footer .org{font-size:14.5px;font-weight:600;color:#10305e}
-  .footer .date{margin-top:5px;font-size:15.5px;font-weight:700;letter-spacing:2.5px;color:#1b5fa6}
-</style>
-</head>
-<body>
-<div class="page">
-  <svg class="full" id="bg" viewBox="0 0 1123 794"></svg>
-  <canvas id="flag" width="1350" height="1100"></canvas>
-  <svg class="logo" viewBox="740 90 1030 1570">%%LOGO%%</svg>
-  <div class="title">СЕРТИФИКАТ</div>
-  <div class="body">«Құранға қызмет» қоғамдық қоры Көкшетау қаласы еріктілерінің ұйымдастыруымен <b>ТӘУЕЛСІЗДІК КҮНІНЕ ОРАЙ</b> өткізілген «QQ FEST» спорттық сайысына белсене қатысып, жоғары деңгейде спорттық шеберлік көрсеткені үшін</div>
-  <div class="team"><span class="line"></span><span>командасы марапатталады.</span></div>
-  <div class="wish">Руханият пен салауатты өмір салтын қатар ұстанып,<br>рух пен тән саулығын бірге шыңдай беріңіздер!<br>Командалық бірліктеріңіз арта берсін!</div>
-  <div class="footer"><div class="org">Көкшетау қаласы «Құранға қызмет» қоры</div><div class="date">13.12.2026</div></div>
-  <svg class="full" id="fg" viewBox="0 0 1123 794"></svg>
-</div>
-<script>
-const PLACE=%%N%%, PLACE_TXT='%%PLACE%%';
+
+
 const f=n=>(+n).toFixed(2);
 
 /* ================= ornament geometry: tapered ram-horn curl (qoshqar muiz) ================= */
@@ -115,131 +67,6 @@ const DEFS=`
   <feTurbulence type="fractalNoise" baseFrequency=".004 .006" numOctaves="3" seed="3" result="n"/>
   <feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .75  0 0 0 0 .92  0 0 0 1.6 -.75"/>
 </filter>`;
-
-/* ================= background & frame ================= */
-function guilloche(cx,cy,R,amp,m,N,sw,col,op){
-  let s=`<g fill="none" stroke="${col}" stroke-width="${sw}" opacity="${op}">`;
-  for(let j=0;j<N;j++){
-    const ph=j*2*Math.PI/N; let d='';
-    for(let i=0;i<=720;i++){const t=i/720*2*Math.PI; const r=R+amp*Math.sin(m*t+ph)+amp*0.35*Math.sin((m*3)*t-ph*2);
-      d+=(i?'L':'M')+f(cx+r*Math.cos(t))+','+f(cy+r*Math.sin(t));}
-    s+=`<path d="${d}"/>`;
-  }
-  return s+'</g>';
-}
-function lineFan(p0,p1,c0a,c0b,c1a,c1b,n,col,op,sw){   // family of curves interpolated between two beziers
-  let s=`<g fill="none" stroke="${col}" stroke-width="${sw}" opacity="${op}">`;
-  const L=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-  for(let i=0;i<n;i++){const t=i/(n-1);
-    const A=L(p0[0],p0[1],t),B=L(c0a,c0b,t),C=L(c1a,c1b,t),D=L(p1[0],p1[1],t);
-    s+=`<path d="M${f(A[0])},${f(A[1])} C${f(B[0])},${f(B[1])} ${f(C[0])},${f(C[1])} ${f(D[0])},${f(D[1])}"/>`;}
-  return s+'</g>';
-}
-function buildBg(){
-  const W=1123,H=794;
-  let s=`<defs>${DEFS}
-    <radialGradient id="vign" cx=".5" cy=".48" r=".75"><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#c9dff0" stop-opacity=".55"/></radialGradient>
-    <radialGradient id="centerLight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="silkA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1f6db7" stop-opacity=".30"/><stop offset=".6" stop-color="#6cb8e6" stop-opacity=".10"/><stop offset="1" stop-color="#6cb8e6" stop-opacity="0"/></linearGradient>
-    <linearGradient id="silkB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6db7" stop-opacity=".28"/><stop offset=".6" stop-color="#6cb8e6" stop-opacity=".09"/><stop offset="1" stop-color="#6cb8e6" stop-opacity="0"/></linearGradient>
-  </defs>`;
-  // base tones
-  s+=`<rect width="${W}" height="${H}" fill="#fbfbf8"/>`;
-  s+=`<rect width="${W}" height="${H}" filter="url(#clouds)" opacity=".35"/>`;
-  s+=`<rect width="${W}" height="${H}" fill="url(#vign)"/>`;
-  // silk swathes + fine line-art (bottom-left / top-right)
-  s+=`<path d="M0,${H} L0,560 C170,600 300,700 560,${H} Z" fill="url(#silkA)"/>`;
-  s+=lineFan([[0,585],[0,700]],[[520,794],[300,794]],[160,610],[110,720],[300,700],[190,770],22,'#2a78c0',.22,.45);
-  s+=lineFan([[0,600],[0,606]],[[500,794],[488,794]],[160,630],[160,636],[300,715],[300,720],2,'#c79a3a',.8,.9);
-  s+=`<path d="M${W},0 L${W},230 C960,200 840,110 600,0 Z" fill="url(#silkB)"/>`;
-  s+=lineFan([[W,210],[W,95]],[[620,0],[820,0]],[960,185],[1010,90],[830,95],[930,40],22,'#2a78c0',.22,.45);
-  s+=lineFan([[W,196],[W,190]],[[640,0],[652,0]],[965,172],[965,166],[840,85],[840,80],2,'#c79a3a',.8,.9);
-  // guilloche rosette behind the text block
-  s+=`<ellipse cx="561" cy="420" rx="330" ry="250" fill="url(#centerLight)"/>`;
-  s+=guilloche(561,425,205,14,18,14,.45,'#2b6cb0',.10);
-  s+=guilloche(561,425,150,9,14,10,.4,'#c39232',.14);
-  // paper grain
-  s+=`<rect width="${W}" height="${H}" filter="url(#paper)" opacity=".16"/>`;
-
-  // ---------- frame ----------
-  const o=12, bw=24;
-  s+=`<rect x="${o}" y="${o}" width="${W-2*o}" height="${H-2*o}" fill="none" stroke="url(#navyBand)" stroke-width="${bw}" transform="translate(${bw/2},${bw/2}) scale(${(W-2*o-bw)/(W-2*o)},${(H-2*o-bw)/(H-2*o)}) translate(${-0},${-0})" style="display:none"/>`;
-  // navy band as 4 rects (crisp)
-  const band=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#navyBand)"/>`;
-  s+=band(o,o,W-2*o,bw)+band(o,H-o-bw,W-2*o,bw)+band(o,o,bw,H-2*o)+band(W-o-bw,o,bw,H-2*o);
-  // running ornament in band (gold foil)
-  let orn='';
-  const unit=46, mid=o+bw/2;
-  const runH=(y,x0,x1)=>{let g='';const n=Math.floor((x1-x0)/unit);const st=x0+((x1-x0)-n*unit)/2;
-    for(let i=0;i<n;i++){const cx=st+unit*(i+.5); g+=`<g transform="translate(${f(cx)},${y}) rotate(90)">${qoshqar(9.2)}</g>`;
-      g+=`<path d="M${f(cx+unit*0.5)},${y-2.2} L${f(cx+unit*0.5+2.2)},${y} L${f(cx+unit*0.5)},${y+2.2} L${f(cx+unit*0.5-2.2)},${y}Z"/>`;}
-    return g;};
-  const runV=(x,y0,y1)=>{let g='';const n=Math.floor((y1-y0)/unit);const st=y0+((y1-y0)-n*unit)/2;
-    for(let i=0;i<n;i++){const cy=st+unit*(i+.5); g+=`<g transform="translate(${x},${f(cy)})">${qoshqar(9.2)}</g>`;
-      g+=`<path d="M${x},${f(cy+unit*0.5-2.2)} L${x+2.2},${f(cy+unit*0.5)} L${x},${f(cy+unit*0.5+2.2)} L${x-2.2},${f(cy+unit*0.5)}Z"/>`;}
-    return g;};
-  orn+=runH(mid,o+bw+20,W-o-bw-20)+runH(H-mid,o+bw+20,W-o-bw-20)+runV(mid,o+bw+20,H-o-bw-20)+runV(W-mid,o+bw+20,H-o-bw-20);
-  // gold lines
-  let lines=`<rect x="${o+1.5}" y="${o+1.5}" width="${W-2*o-3}" height="${H-2*o-3}" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
-    <rect x="${o+bw-1.5}" y="${o+bw-1.5}" width="${W-2*(o+bw-1.5)}" height="${H-2*(o+bw-1.5)}" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
-    <rect x="${o+bw+6}" y="${o+bw+6}" width="${W-2*(o+bw+6)}" height="${H-2*(o+bw+6)}" fill="none" stroke="url(#gold)" stroke-width=".9"/>`;
-  // corner medallions
-  let med='';
-  for(const [x,y] of [[o+bw/2,o+bw/2],[W-o-bw/2,o+bw/2],[o+bw/2,H-o-bw/2],[W-o-bw/2,H-o-bw/2]]){
-    med+=`<g transform="translate(${x},${y})"><rect x="-21" y="-21" width="42" height="42" fill="#073f52"/>
-      <rect x="-21" y="-21" width="42" height="42" fill="none" stroke="url(#gold)" stroke-width="1.8"/>
-      <rect x="-16" y="-16" width="32" height="32" fill="none" stroke="url(#gold)" stroke-width=".7"/>
-      <g fill="url(#gold)">${rosette(19)}</g></g>`;
-  }
-  // inner corner flourishes (all but top-left where the flag stands)
-  const corner=(x,y,sx,sy)=>`<g transform="translate(${x},${y}) scale(${sx},${sy})" fill="url(#gold)">
-      <rect x="0" y="0" width="150" height="1.8"/><rect x="0" y="0" width="1.8" height="110"/>
-      <rect x="9" y="9" width="80" height=".8"/><rect x="9" y="9" width=".8" height="62"/>
-      <g transform="translate(34,34) rotate(-45)">${qoshqar(22)}</g>
-      <g transform="translate(96,16) rotate(90)">${qoshqar(9)}</g><g transform="translate(16,78)">${qoshqar(9)}</g>
-      <path d="M150,-4 L156,0.9 L150,5.8 L144,0.9Z M-4,110 L0.9,116 L5.8,110 L0.9,104Z"/></g>`;
-  const ci=o+bw+14;
-  const corners=corner(W-ci,ci,-1,1)+corner(ci,H-ci,1,-1)+corner(W-ci,H-ci,-1,-1);
-  s+=`<g filter="url(#foil)">${lines}<g fill="url(#gold)">${orn}</g>${med}${corners}</g>`;
-
-  // award glow
-  s+=`<radialGradient id="aw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8dc" stop-opacity=".95"/><stop offset=".5" stop-color="#fdf1cc" stop-opacity=".45"/><stop offset="1" stop-color="#fdf1cc" stop-opacity="0"/></radialGradient>
-       <ellipse cx="972" cy="440" rx="150" ry="175" fill="url(#aw)"/>`;
-  document.getElementById('bg').innerHTML=s;
-}
-
-/* ================= foreground: title ornament, place text, dividers, awards ================= */
-function buildFg(){
-  let s=`<defs>${DEFS.replace(/id="/g,'id="f_').replace(/url\(#/g,'url(#f_')}</defs>`;
-  // title divider
-  const div=(cx,y,w)=>`<g transform="translate(${cx},${y})">
-     <linearGradient id="dl${y}" x1="0" x2="1"><stop offset="0" stop-color="#c39232" stop-opacity="0"/><stop offset="1" stop-color="#c39232"/></linearGradient>
-     <linearGradient id="dr${y}" x1="1" x2="0"><stop offset="0" stop-color="#c39232" stop-opacity="0"/><stop offset="1" stop-color="#c39232"/></linearGradient>
-     <rect x="${-w}" y="-.7" width="${w-30}" height="1.4" fill="url(#dl${y})"/><rect x="30" y="-.7" width="${w-30}" height="1.4" fill="url(#dr${y})"/>
-     <g fill="url(#f_gold)" filter="url(#f_foil)"><g transform="rotate(90)">${qoshqar(10)}</g>
-       <path d="M-26,-3 L-23,0 L-26,3 L-29,0Z M26,-3 L29,0 L26,3 L23,0Z"/></g></g>`;
-  s+=div(561,222,200);
-  s+=div(561,640,130);
-  // place text (gold foil)
-  s+=`<text id="pt" x="561" y="430" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="62"
-        letter-spacing="6" fill="url(#f_goldV)" filter="url(#f_foil)">${PLACE_TXT}</text>`;
-  document.getElementById('fg').innerHTML=s;
-  // side ornaments measured from text
-  const w=document.getElementById('pt').getComputedTextLength();
-  const h=w/2+24; let g='';
-  for(const d of [1,-1]){
-    const x0=d*h;
-    g+=`<g transform="translate(${561+x0},409) scale(${d},1)">
-      <linearGradient id="pl${d}" x1="0" x2="1"><stop offset="0" stop-color="#c39232"/><stop offset="1" stop-color="#c39232" stop-opacity="0"/></linearGradient>
-      <rect x="18" y="-.8" width="${92}" height="1.6" fill="url(#pl${d})"/>
-      <rect x="24" y="-6" width="52" height=".7" fill="#c39232" opacity=".7"/><rect x="24" y="5.3" width="52" height=".7" fill="#c39232" opacity=".7"/>
-      <g fill="url(#f_gold)" filter="url(#f_foil)"><g transform="rotate(90)">${qoshqar(10)}</g>
-      <path d="M84,-3.5 L87.5,0 L84,3.5 L80.5,0Z"/></g>
-      <path d="M112,-3 L115,0 L112,3 L109,0Z" fill="#11809a"/></g>`;
-  }
-  document.getElementById('fg').insertAdjacentHTML('beforeend',g);
-  document.getElementById('fg').insertAdjacentHTML('beforeend',buildAward());
-}
 
 /* ================= realistic metal awards ================= */
 const METAL={
@@ -353,8 +180,8 @@ function cup(cx,top,S){       // S = scale ; cup designed at ~ 200 wide, 260 tal
      <clipPath id="cupClip"><path d="${bowl}"/></clipPath>
      <radialGradient id="cupShd" r=".5"><stop offset="0" stop-color="#0c2550" stop-opacity=".38"/><stop offset="1" stop-color="#0c2550" stop-opacity="0"/></radialGradient>
      <linearGradient id="cupIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b470c"/><stop offset="1" stop-color="#c8952f"/></linearGradient>
-     <linearGradient id="lacq" x1="0" x2="1"><stop offset="0" stop-color="#06193a"/><stop offset=".3" stop-color="#1c4f93"/><stop offset=".45" stop-color="#3a74b9"/><stop offset=".7" stop-color="#123a73"/><stop offset="1" stop-color="#06193a"/></linearGradient>
-     <linearGradient id="lacqTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fcb"/><stop offset="1" stop-color="#1a467f"/></linearGradient>
+     <linearGradient id="lacq" x1="0" x2="1"><stop offset="0" stop-color="#043a48"/><stop offset=".3" stop-color="#0f7d92"/><stop offset=".45" stop-color="#2aa6b8"/><stop offset=".7" stop-color="#0b6176"/><stop offset="1" stop-color="#043a48"/></linearGradient>
+     <linearGradient id="lacqTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc3cf"/><stop offset="1" stop-color="#0d6a7e"/></linearGradient>
    </defs>
    <ellipse cx="10" cy="262" rx="105" ry="12" fill="url(#cupShd)"/>
    <!-- handles: layered strokes give a round tube -->
@@ -394,16 +221,6 @@ function cup(cx,top,S){       // S = scale ; cup designed at ~ 200 wide, 260 tal
    <text x="0" y="232" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="19" fill="${M.d}">I</text>
   </g>`;
 }
-function buildAward(){
-  // award zone: x 880..1075, y 290..600 (identical position on all three)
-  if(PLACE===1){
-    return `<g>${cup(985,300,0.80)}</g>
-      <g>${ribbon(928,418,520,30,'r1',.4)}${medal('gold','1',928,550,48)}${medalRing(928,500,7,'gold')}</g>`;
-  }
-  const kind=PLACE===2?'silver':'bronze';
-  return `<g>${ribbon(975,282,478,44,'r'+PLACE,.3)}${medal(kind,String(PLACE),975,524,72)}${medalRing(975,450,10,kind)}</g>`;
-}
-
 /* ================= Kazakhstan flag: official artwork, waved on a canvas ================= */
 function drawFlag(img){
   const cv=document.getElementById('flag'), ctx=cv.getContext('2d');
@@ -459,11 +276,3 @@ function drawFlag(img){
   ctx.fillStyle='#a87a23'; ctx.fillRect(px-pw*0.9,pTop-1*K,pw*1.8,2.4*K);
 }
 
-document.fonts.ready.then(()=>{
-  buildBg(); buildFg();
-  const img=new Image(); img.onload=()=>{drawFlag(img); document.body.setAttribute('data-ready','1');};
-  img.src='flag_kz.svg';
-});
-</script>
-</body>
-</html>
