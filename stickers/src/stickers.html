@@ -32,6 +32,7 @@
   <linearGradient id="gLav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe4ff"/><stop offset="1" stop-color="#cdb6f7"/></linearGradient>
   <linearGradient id="gPinkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e7"/><stop offset="1" stop-color="#ff9fc5"/></linearGradient>
   <linearGradient id="gMint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3fbf0"/><stop offset="1" stop-color="#9fe0c4"/></linearGradient>
+  <linearGradient id="gEm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14876b"/><stop offset="1" stop-color="#06463a"/></linearGradient>
   <linearGradient id="gGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7a0"/><stop offset="1" stop-color="#17a85a"/></linearGradient>
   <filter id="neon" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <path id="ring" d="M256,256 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
@@ -370,6 +371,49 @@ Object.assign(ST,{
    ${pxHeart(214,130,12,'#ff5c93',DK)}
    ${T('ТЫНЫШ',256,265,56,{font:'Press Start 2P',w:400,fill:'#ff5c93',stroke:DK,sw:10,maxW:340})}
    ${T('ОТЫРЫҢЫЗ',256,345,38,{font:'Press Start 2P',w:400,fill:'#fff',stroke:DK,sw:9,maxW:350})}`},
+});
+
+let _mk=0;
+const MH=1168/1098;
+function M(x,y,w,fill,stroke=null,sw=0){const id='mk'+(_mk++);const h=w*MH;
+  let o=`<mask id="${id}" maskUnits="userSpaceOnUse" x="${x-20}" y="${y-20}" width="${w+40}" height="${h+40}"><image href="mark.png" x="${x}" y="${y}" width="${w}" height="${h}"/></mask>`;
+  if(stroke){const id2=id+'s';o+=`<filter id="${id2}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="${sw}"/><feFlood flood-color="${stroke}"/><feComposite operator="in" in2="SourceAlpha"/></filter>`;
+    o+=`<g filter="url(#${id}f)"></g>`;
+    o+=`<filter id="${id}d" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="${sw}" result="d"/><feFlood flood-color="${stroke}"/><feComposite in2="d" operator="in"/></filter><image href="mark.png" x="${x}" y="${y}" width="${w}" height="${h}" filter="url(#${id}d)"/>`;}
+  return o+`<rect x="${x-2}" y="${y-2}" width="${w+4}" height="${h+4}" fill="${fill}" mask="url(#${id})"/>`;}
+const GLD='url(#gG)', EM='#0b5e4b', EMD='#063d31';
+Object.assign(ST,{
+ 'qq-A-klassik':t=>`<rect x="136" y="40" width="240" height="240" rx="64" fill="url(#gB)" stroke="${NAVY}" stroke-width="8"/>
+   ${M(181,78,150,'#fff')}
+   ${T('Құранға',256,350,96,{sw:16,fill:'#fff',stroke:BLUE})}${T('қызмет',256,440,96,{sw:16,fill:GLD,stroke:NAVY})}`,
+ 'qq-B-koldeneng':t=>`<rect x="30" y="140" width="452" height="232" rx="116" fill="#fff" stroke="${NAVY}" stroke-width="8"/>
+   <circle cx="138" cy="256" r="84" fill="url(#gB)" stroke="${NAVY}" stroke-width="6"/>${M(94,209,88,'#fff')}
+   ${T('Құранға',338,218,64,{fill:BLUE,stroke:'#fff',sw:0,maxW:200})}${T('қызмет',338,298,64,{fill:'#f08c00',stroke:'#fff',sw:0,maxW:200})}`,
+ 'qq-C-mor':t=>`<circle cx="256" cy="256" r="222" fill="${EM}" stroke="${EMD}" stroke-width="8"/>
+   <circle cx="256" cy="256" r="200" fill="none" stroke="#ffc94a" stroke-width="4"/><circle cx="256" cy="256" r="118" fill="none" stroke="#ffc94a" stroke-width="4"/>
+   <text font-family="Rubik" font-weight="800" font-size="44" fill="#ffd56a" letter-spacing="3"><textPath href="#ring" startOffset="0" textLength="930" lengthAdjust="spacing">ҚҰРАНҒА ҚЫЗМЕТ ✦ ҚҰРАНҒА ҚЫЗМЕТ ✦</textPath></text>
+   ${M(196,192,120,GLD)}`,
+ 'qq-D-altyn':t=>`${star8(256,170,150,Math.PI/8,'url(#gEm)',EMD,8)}${star8(256,170,124,Math.PI/8,'none','#ffc94a',4)}
+   ${M(196,108,120,GLD)}
+   <rect x="40" y="345" width="432" height="110" rx="55" fill="url(#gEm)" stroke="${EMD}" stroke-width="7"/><rect x="54" y="359" width="404" height="82" rx="41" fill="none" stroke="#ffc94a" stroke-width="3"/>
+   ${T('Құранға қызмет',256,398,70,{font:'Cormorant Garamond',w:600,fill:'#ffd56a',stroke:EMD,sw:0,maxW:370})}`,
+ 'qq-E-lenta':t=>`<circle cx="256" cy="150" r="120" fill="url(#gB)" stroke="${NAVY}" stroke-width="8"/>${M(191,82,130,'#fff')}
+   <path d="M20 330 L70 300 L70 400 L20 430 L50 380Z" fill="#c97800" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M492 330 L442 300 L442 400 L492 430 L462 380Z" fill="#c97800" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M60 280 Q256 240 452 280 L452 390 Q256 350 60 390Z" fill="url(#gG)" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>
+   ${T('ҚҰРАНҒА ҚЫЗМЕТ',256,325,58,{fill:'#fff',stroke:NAVY,sw:12,maxW:360})}${sparkle(440,60,22)}${sparkle(80,90,16)}`,
+ 'qq-F-jurek':t=>`${heart(256,170,3.0)}${M(201,92,110,'#fff')}${sparkle(90,70,20)}${sparkle(430,240,16)}
+   ${T('Құранға',256,350,92,{fill:'#fff',stroke:'#c2185b',sw:16})}${T('қызмет ♡',256,435,84,{fill:'#ffd6e2',stroke:'#c2185b',sw:15,maxW:440})}`,
+ 'qq-G-neon':t=>{const glow=(txt,y,sz,c,f)=>`<g filter="url(#neon)">${T(txt,256,y,sz,{font:f,w:900,fill:c,stroke:c,sw:0,maxW:380})}</g>${T(txt,256,y,sz,{font:f,w:900,fill:'#fff',stroke:'#fff',sw:0,maxW:380})}`;
+   return `<rect x="46" y="40" width="420" height="430" rx="56" fill="#0e1a2e" stroke="#24395c" stroke-width="6"/>
+   <g filter="url(#neon)">${M(201,72,110,'#4fc3ff')}</g>${M(201,72,110,'#e6f7ff')}
+   ${glow('Құранға',300,80,'#4fc3ff','Rubik')}${glow('қызмет',395,84,'#ffd24f','Rubik')}`},
+ 'qq-H-kaligrafiya':t=>`${M(206,40,100,'url(#gB)')}
+   ${T('Құранға',256,250,110,{font:'Bad Script',w:400,fill:BLUE,stroke:'#fff',sw:0,maxW:440})}${T('қызмет',280,360,104,{font:'Bad Script',w:400,fill:'#d08a1e',stroke:'#fff',sw:0,maxW:420})}
+   ${branch(70,440,.8,-10,'#c9a27e','#e8cdb5')}${branch(445,440,.8,190,'#c9a27e','#e8cdb5')}`,
+ 'qq-I-pastel':t=>`<circle cx="256" cy="160" r="122" fill="url(#gPinkS)" stroke="${RO}" stroke-width="7"/>${M(196,92,120,'#fff')}${bow(350,62,.5)}
+   ${flower(90,90,14)}${flower(430,250,12,'#e5d4ff')}${sparkle(95,250,14,1,'#fff1a8')}
+   ${T('Құранға',256,355,92,{font:'Nunito',w:900,fill:'#ffc2dc',stroke:RO,sw:16})}${T('қызмет',256,440,92,{font:'Nunito',w:900,fill:'#fff',stroke:RO,sw:16})}`,
 });
 
 delete ST['iske-sat'];
